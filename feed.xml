@@ -5,7 +5,141 @@
 <link>https://icemonk79.github.io/citaonica-rss/</link>
 <description>Dnevni sažeci knjiga i kratka objašnjenja tema, pisani da se lakše čitaju</description>
 <language>sr</language>
-<lastBuildDate>Sat, 28 Nov 2026 06:21:15 +0100</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 06:26:26 +0100</lastBuildDate>
+<item>
+<title>Ajnštajn u tvom GPS prijemniku: zašto satelitski satovi moraju da kasne namerno</title>
+<link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-02</link>
+<guid isPermaLink="false">citaonica-2026-12-02</guid>
+<pubDate>Wed, 02 Dec 2026 06:26:26 +0100</pubDate>
+<description><![CDATA[<p>Tema iz istorije i nauke, sa pomorskim uglom: kako relativnost utiče na GPS i šta to znači za navigaciju na brodu. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>GPS je zapravo sistem za merenje vremena.</b> Prijemnik ne meri udaljenost direktno, već koliko je signalu trebalo da stigne, a jedna nanosekunda greške je oko 30 cm na tlu.</li>
+<li><b>Satovi na satelitima idu brže nego na Zemlji, oko 38 mikrosekundi dnevno.</b> Brzina ih usporava za oko 7, a slabija gravitacija ubrzava za oko 45 mikrosekundi dnevno.</li>
+<li><b>Bez ispravke, greška bi rasla oko 10 km dnevno.</b> Zato se satovi podešavaju još na zemlji, pre lansiranja, na malo nižu frekvenciju.</li>
+</ul>
+<h2>GPS je, u stvari, sat</h2>
+<p>Kad pogledaš poziciju na ECDIS-u ili na telefonu, deluje kao da prijemnik "vidi" gde si. Ne vidi.</p>
+<p><b>Svaki GPS satelit stalno emituje dve stvari:</b> gde se tačno nalazi i koliko je sati po njegovom atomskom satu. Prijemnik uhvati signal, uporedi vreme slanja sa vremenom prijema i iz razlike izračuna udaljenost. Signal putuje brzinom svetlosti.</p>
+<p>Odatle i ključna stvar:</p>
+<ul>
+<li>svetlost za jednu nanosekundu (milijarditi deo sekunde) pređe oko 30 cm;</li>
+<li>dakle, <b>greška sata od samo jedne mikrosekunde znači stotine metara greške u poziciji</b>.</li>
+</ul>
+<h3>Zašto su potrebna četiri satelita</h3>
+<p>Prijemnik ne zna samo tri koordinate (geografsku širinu, dužinu i visinu), nego ne zna ni tačno vreme, jer u njemu nije atomski sat nego jeftin kvarcni. <b>To su četiri nepoznate, pa su potrebna četiri satelita.</b> Svaki dodatni satelit popravlja tačnost i pouzdanost.</p>
+<h2>Gde ulazi Ajnštajn</h2>
+<p>GPS sateliti kruže na visini od oko 20.000 km i obiđu Zemlju za otprilike 12 sati. Tu deluju dva efekta iz Ajnštajnove teorije relativnosti, i to u suprotnim smerovima.</p>
+<h3>Efekat 1: brzina usporava sat</h3>
+<p>Po specijalnoj teoriji relativnosti, <b>sat koji se kreće brzo, gledano sa zemlje, otkucava sporije.</b> Sateliti se kreću oko 14.000 km na sat. Rezultat: njihovi satovi zaostaju za satovima na zemlji oko <b>7 mikrosekundi dnevno</b>.</p>
+<h3>Efekat 2: slabija gravitacija ubrzava sat</h3>
+<p>Po opštoj teoriji relativnosti, <b>sat u slabijem gravitacionom polju otkucava brže.</b> Na 20.000 km iznad nas gravitacija je mnogo slabija nego na površini. Rezultat: satelitski satovi idu napred oko <b>45 mikrosekundi dnevno</b>.</p>
+<h3>Zbir</h3>
+<ul>
+<li>gravitacija: oko +45 mikrosekundi dnevno</li>
+<li>brzina: oko -7 mikrosekundi dnevno</li>
+<li><b>ukupno: satelitski sat žuri oko 38 mikrosekundi dnevno</b></li>
+</ul>
+<p>Zvuči sitno. Ali 38 mikrosekundi je 38.000 nanosekundi, a svaka nanosekunda je oko 30 cm. Prema objašnjenju astronoma sa Državnog univerziteta Ohajo, <b>bez ispravke bi pozicija bila pogrešna već posle par minuta, a greška bi rasla oko 10 km svakog dana.</b> Sistem bi za navigaciju bio neupotrebljiv.</p>
+<h2>Kako je to rešeno</h2>
+<p>Rešenje je elegantno: <b>satovi se namerno "kvare" pre lansiranja.</b></p>
+<ul>
+<li>Nominalna frekvencija GPS sata je 10,23 MHz. Iz nje se izvode i frekvencije signala koje prijemnik hvata.</li>
+<li>Pre nego što satelit poleti, sat se podesi na malo nižu frekvenciju, oko 10,22999999543 MHz.</li>
+<li><b>Kad satelit stigne u orbitu, relativnost ga "ubrza" taman toliko da ga posmatrač na zemlji vidi kako kuca tačno 10,23 MHz.</b></li>
+</ul>
+<p>Ovo je detaljno opisao fizičar Nil Ešbi (Neil Ashby) u preglednom radu "Relativity in the Global Positioning System" iz 2003. godine.</p>
+<h3>Sitnije ispravke koje radi sam prijemnik</h3>
+<p>Fabričko podešavanje pokriva prosečan efekat. Ali orbite nisu savršeni krugovi, pa satelit malo menja visinu i brzinu. <b>Tu ispravku računa tvoj prijemnik</b>, na osnovu podataka o orbiti koje satelit emituje.</p>
+<p>Postoji i <b>Sanjakov (Sagnac) efekat</b>: dok signal putuje sa satelita, Zemlja se okrene ispod njega, pa i to mora da se uračuna. Ešbi ga navodi među relativističkim efektima koje GPS mora da uzme u obzir.</p>
+<h2>Zanimljiva sitnica: tačka u kojoj se efekti poništavaju</h2>
+<p>Što je satelit niže, brže se kreće i jača je gravitacija, pa "usporavanje od brzine" postaje jače. Što je više, preovladava "ubrzanje od slabe gravitacije".</p>
+<p>Ešbi navodi da se <b>dva efekta poništavaju za kružnu orbitu poluprečnika oko 9.545 km od centra Zemlje</b>, dakle nešto više od 3.000 km iznad površine. Ispod toga sat na satelitu zaostaje, iznad toga žuri. GPS je visoko, pa njegovi satovi žure.</p>
+<h2>Šta ovo znači za brod</h2>
+<p>Ovo nije samo školska fizika. Nekoliko praktičnih pouka:</p>
+<ul>
+<li><b>Pozicija i tačno vreme dolaze iz istog izvora.</b> Na brodu GNSS često daje i vreme drugim uređajima (sistemima, logovima, mrežnoj opremi). Ako GNSS "poludi", može da pogreši i vreme, ne samo pozicija.</li>
+<li><b>Sve se svodi na poverenje u signal.</b> Pošto prijemnik veruje vremenskim oznakama iz signala, <b>ometanje (jamming) i lažiranje (spoofing) GNSS signala</b> su ozbiljan rizik, naročito u nekim područjima. Zato je važno da posada uporedi GNSS poziciju sa radarom, dubinomerom i klasičnom navigacijom.</li>
+<li><b>Nisu svi sateliti GPS.</b> Evropski Galileo, ruski GLONASS i kineski BeiDou rade na istom principu i moraju da računaju sa istim efektima. Prijemnik koji koristi više sistema ima više satelita na nebu i bolju otpornost.</li>
+</ul>
+<h2>Kako da ovo zapamtiš</h2>
+<p>Tri rečenice dovoljne za kafu sa kolegom:</p>
+<ol>
+<li><b>GPS meri vreme, ne udaljenost.</b></li>
+<li><b>Gore je gravitacija slabija pa sat žuri, a brzina ga malo koči; neto žuri 38 mikrosekundi dnevno.</b></li>
+<li><b>Zato su satovi namerno podešeni sporije još na zemlji, inače bi greška rasla oko 10 km dnevno.</b></li>
+</ol>
+<p>Lepa ironija: teorija za koju su mnogi mislili da je čisto apstraktna danas tiho radi u svakom telefonu, avionu i brodu.</p>
+<h2>Izvori</h2>
+<ul>
+<li>Neil Ashby, "Relativity in the Global Positioning System", Living Reviews in Relativity, 2003: https://link.springer.com/article/10.12942/lrr-2003-1</li>
+<li>Richard Pogge, "Real-World Relativity: The GPS Navigation System", Ohio State University: https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html</li>
+</ul>]]></description>
+<content:encoded><![CDATA[<p>Tema iz istorije i nauke, sa pomorskim uglom: kako relativnost utiče na GPS i šta to znači za navigaciju na brodu. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>GPS je zapravo sistem za merenje vremena.</b> Prijemnik ne meri udaljenost direktno, već koliko je signalu trebalo da stigne, a jedna nanosekunda greške je oko 30 cm na tlu.</li>
+<li><b>Satovi na satelitima idu brže nego na Zemlji, oko 38 mikrosekundi dnevno.</b> Brzina ih usporava za oko 7, a slabija gravitacija ubrzava za oko 45 mikrosekundi dnevno.</li>
+<li><b>Bez ispravke, greška bi rasla oko 10 km dnevno.</b> Zato se satovi podešavaju još na zemlji, pre lansiranja, na malo nižu frekvenciju.</li>
+</ul>
+<h2>GPS je, u stvari, sat</h2>
+<p>Kad pogledaš poziciju na ECDIS-u ili na telefonu, deluje kao da prijemnik "vidi" gde si. Ne vidi.</p>
+<p><b>Svaki GPS satelit stalno emituje dve stvari:</b> gde se tačno nalazi i koliko je sati po njegovom atomskom satu. Prijemnik uhvati signal, uporedi vreme slanja sa vremenom prijema i iz razlike izračuna udaljenost. Signal putuje brzinom svetlosti.</p>
+<p>Odatle i ključna stvar:</p>
+<ul>
+<li>svetlost za jednu nanosekundu (milijarditi deo sekunde) pređe oko 30 cm;</li>
+<li>dakle, <b>greška sata od samo jedne mikrosekunde znači stotine metara greške u poziciji</b>.</li>
+</ul>
+<h3>Zašto su potrebna četiri satelita</h3>
+<p>Prijemnik ne zna samo tri koordinate (geografsku širinu, dužinu i visinu), nego ne zna ni tačno vreme, jer u njemu nije atomski sat nego jeftin kvarcni. <b>To su četiri nepoznate, pa su potrebna četiri satelita.</b> Svaki dodatni satelit popravlja tačnost i pouzdanost.</p>
+<h2>Gde ulazi Ajnštajn</h2>
+<p>GPS sateliti kruže na visini od oko 20.000 km i obiđu Zemlju za otprilike 12 sati. Tu deluju dva efekta iz Ajnštajnove teorije relativnosti, i to u suprotnim smerovima.</p>
+<h3>Efekat 1: brzina usporava sat</h3>
+<p>Po specijalnoj teoriji relativnosti, <b>sat koji se kreće brzo, gledano sa zemlje, otkucava sporije.</b> Sateliti se kreću oko 14.000 km na sat. Rezultat: njihovi satovi zaostaju za satovima na zemlji oko <b>7 mikrosekundi dnevno</b>.</p>
+<h3>Efekat 2: slabija gravitacija ubrzava sat</h3>
+<p>Po opštoj teoriji relativnosti, <b>sat u slabijem gravitacionom polju otkucava brže.</b> Na 20.000 km iznad nas gravitacija je mnogo slabija nego na površini. Rezultat: satelitski satovi idu napred oko <b>45 mikrosekundi dnevno</b>.</p>
+<h3>Zbir</h3>
+<ul>
+<li>gravitacija: oko +45 mikrosekundi dnevno</li>
+<li>brzina: oko -7 mikrosekundi dnevno</li>
+<li><b>ukupno: satelitski sat žuri oko 38 mikrosekundi dnevno</b></li>
+</ul>
+<p>Zvuči sitno. Ali 38 mikrosekundi je 38.000 nanosekundi, a svaka nanosekunda je oko 30 cm. Prema objašnjenju astronoma sa Državnog univerziteta Ohajo, <b>bez ispravke bi pozicija bila pogrešna već posle par minuta, a greška bi rasla oko 10 km svakog dana.</b> Sistem bi za navigaciju bio neupotrebljiv.</p>
+<h2>Kako je to rešeno</h2>
+<p>Rešenje je elegantno: <b>satovi se namerno "kvare" pre lansiranja.</b></p>
+<ul>
+<li>Nominalna frekvencija GPS sata je 10,23 MHz. Iz nje se izvode i frekvencije signala koje prijemnik hvata.</li>
+<li>Pre nego što satelit poleti, sat se podesi na malo nižu frekvenciju, oko 10,22999999543 MHz.</li>
+<li><b>Kad satelit stigne u orbitu, relativnost ga "ubrza" taman toliko da ga posmatrač na zemlji vidi kako kuca tačno 10,23 MHz.</b></li>
+</ul>
+<p>Ovo je detaljno opisao fizičar Nil Ešbi (Neil Ashby) u preglednom radu "Relativity in the Global Positioning System" iz 2003. godine.</p>
+<h3>Sitnije ispravke koje radi sam prijemnik</h3>
+<p>Fabričko podešavanje pokriva prosečan efekat. Ali orbite nisu savršeni krugovi, pa satelit malo menja visinu i brzinu. <b>Tu ispravku računa tvoj prijemnik</b>, na osnovu podataka o orbiti koje satelit emituje.</p>
+<p>Postoji i <b>Sanjakov (Sagnac) efekat</b>: dok signal putuje sa satelita, Zemlja se okrene ispod njega, pa i to mora da se uračuna. Ešbi ga navodi među relativističkim efektima koje GPS mora da uzme u obzir.</p>
+<h2>Zanimljiva sitnica: tačka u kojoj se efekti poništavaju</h2>
+<p>Što je satelit niže, brže se kreće i jača je gravitacija, pa "usporavanje od brzine" postaje jače. Što je više, preovladava "ubrzanje od slabe gravitacije".</p>
+<p>Ešbi navodi da se <b>dva efekta poništavaju za kružnu orbitu poluprečnika oko 9.545 km od centra Zemlje</b>, dakle nešto više od 3.000 km iznad površine. Ispod toga sat na satelitu zaostaje, iznad toga žuri. GPS je visoko, pa njegovi satovi žure.</p>
+<h2>Šta ovo znači za brod</h2>
+<p>Ovo nije samo školska fizika. Nekoliko praktičnih pouka:</p>
+<ul>
+<li><b>Pozicija i tačno vreme dolaze iz istog izvora.</b> Na brodu GNSS često daje i vreme drugim uređajima (sistemima, logovima, mrežnoj opremi). Ako GNSS "poludi", može da pogreši i vreme, ne samo pozicija.</li>
+<li><b>Sve se svodi na poverenje u signal.</b> Pošto prijemnik veruje vremenskim oznakama iz signala, <b>ometanje (jamming) i lažiranje (spoofing) GNSS signala</b> su ozbiljan rizik, naročito u nekim područjima. Zato je važno da posada uporedi GNSS poziciju sa radarom, dubinomerom i klasičnom navigacijom.</li>
+<li><b>Nisu svi sateliti GPS.</b> Evropski Galileo, ruski GLONASS i kineski BeiDou rade na istom principu i moraju da računaju sa istim efektima. Prijemnik koji koristi više sistema ima više satelita na nebu i bolju otpornost.</li>
+</ul>
+<h2>Kako da ovo zapamtiš</h2>
+<p>Tri rečenice dovoljne za kafu sa kolegom:</p>
+<ol>
+<li><b>GPS meri vreme, ne udaljenost.</b></li>
+<li><b>Gore je gravitacija slabija pa sat žuri, a brzina ga malo koči; neto žuri 38 mikrosekundi dnevno.</b></li>
+<li><b>Zato su satovi namerno podešeni sporije još na zemlji, inače bi greška rasla oko 10 km dnevno.</b></li>
+</ol>
+<p>Lepa ironija: teorija za koju su mnogi mislili da je čisto apstraktna danas tiho radi u svakom telefonu, avionu i brodu.</p>
+<h2>Izvori</h2>
+<ul>
+<li>Neil Ashby, "Relativity in the Global Positioning System", Living Reviews in Relativity, 2003: https://link.springer.com/article/10.12942/lrr-2003-1</li>
+<li>Richard Pogge, "Real-World Relativity: The GPS Navigation System", Ohio State University: https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html</li>
+</ul>]]></content:encoded>
+</item>
 <item>
 <title>Spisak koji spašava: zašto i stručnjacima trebaju čekliste</title>
 <link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-11-28</link>
