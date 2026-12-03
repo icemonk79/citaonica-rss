@@ -12,3 +12,4 @@
 2026-11-27  tema  Mali krvni sudovi mozga: zašto je ono što čuva srce dobro i za glavu  — mozak i krvni sudovi: CSVD, pritisak, SPRINT MIND, Life's Essential 8, Lancet 2024 + praktični koraci
 2026-11-28  knjiga  The Checklist Manifesto (Atul Gawande, 2009)  — greške iz neveštine, B-17, Pronovost, hirurška čeklista SZO, READ-DO/DO-CONFIRM + primena na brod/IT i ADHD
 2026-12-02  tema  Ajnštajn u tvom GPS prijemniku: zašto satelitski satovi moraju da kasne namerno  — istorija i nauka: GPS kao sat, 7/45/38 mikrosekundi, ispravka 10,23 MHz, Sagnac, spoofing i GNSS na brodu
+2026-12-03  knjiga  Outlive: The Science and Art of Longevity (Peter Attia, Bill Gifford, 2023)  — Medicina 3.0, četiri jahača, apoB/krvni sudovi, 4 stuba vežbanja (zona 2, VO2 max, snaga, stabilnost), dekatlon stogodišnjaka + primena uz ADHD
