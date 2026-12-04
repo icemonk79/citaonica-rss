@@ -5,7 +5,199 @@
 <link>https://icemonk79.github.io/citaonica-rss/</link>
 <description>Dnevni sažeci knjiga i kratka objašnjenja tema, pisani da se lakše čitaju</description>
 <language>sr</language>
-<lastBuildDate>Thu, 03 Dec 2026 06:21:05 +0100</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 06:23:03 +0100</lastBuildDate>
+<item>
+<title>Seed fraza bez misterije: šta zapravo čuva tvoj hardverski novčanik</title>
+<link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-04</link>
+<guid isPermaLink="false">citaonica-2026-12-04</guid>
+<pubDate>Fri, 04 Dec 2026 06:23:03 +0100</pubDate>
+<description><![CDATA[<p>Tema iz osnova kriptovaluta: kako 12 ili 24 reči postanu ključevi, šta radi uređaj poput Trezora i gde ljudi stvarno gube novac. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>Novčić nije u uređaju, nego na blokčejnu.</b> Uređaj čuva samo tajnu iz koje se izračunavaju privatni ključevi i njome potpisuje transakcije.</li>
+<li><b>Seed fraza je cela tvoja imovina, zapisana rečima.</b> Ko ima tih 12 ili 24 reči, ima i sve adrese koje iz njih nastaju, bez uređaja i bez lozinke.</li>
+<li><b>Najveći rizik nije hakovanje kriptografije, nego ljudska greška.</b> Fotografija fraze, lažni sajt ili adresa koju nisi proverio na ekranu uređaja.</li>
+</ul>
+<h2>Gde je, u stvari, novac</h2>
+<p>Česta zabluda: "kripto mi je na Trezoru". Nije.</p>
+<p><b>Stanje svake adrese upisano je na javnom blokčejnu.</b> Hardverski novčanik ne čuva novčiće, nego <b>privatni ključ</b>, broj koji dokazuje da smeš da potrošiš ono što je na adresi.</p>
+<p>Kad šalješ transakciju:</p>
+<ul>
+<li>računar ili telefon pripremi transakciju;</li>
+<li>uređaj je prikaže na svom ekranu;</li>
+<li>ti potvrdiš dugmetom;</li>
+<li>uređaj je <b>potpiše iznutra</b> i vrati samo potpis.</li>
+</ul>
+<p><b>Privatni ključ nikad ne napušta uređaj.</b> Zato je hardverski novčanik bezbedniji od aplikacije na telefonu: čak i ako je računar zaražen, napadač ne može da izvuče ključ.</p>
+<h2>Kako 12 reči postanu ključevi</h2>
+<p>Ovo je opisano u javnom standardu <b>BIP39</b>. Ide u nekoliko koraka.</p>
+<h3>1. Slučajan broj</h3>
+<p>Uređaj prvo napravi veliki slučajan broj (entropiju), od 128 do 256 bita. Za 12 reči to je 128 bita, za 24 reči 256 bita.</p>
+<h3>2. Kontrolni zbir</h3>
+<p>Na taj broj se doda nekoliko bitova kontrolnog zbira (za 12 reči to su 4 bita). <b>Zato novčanik često odmah primeti kad pogrešno ukucaš reč</b>: kontrolni zbir se ne slaže.</p>
+<h3>3. Reči</h3>
+<p>Sve se iseče na delove od po 11 bita. Svaki deo je broj od 0 do 2047, a svaki broj je jedna reč sa <b>standardne liste od 2048 engleskih reči</b>. Lista je napravljena tako da su <b>dovoljna prva četiri slova</b> da se reč jednoznačno prepozna.</p>
+<h3>4. Od reči do ključeva</h3>
+<p>Reči (i opciona lozinka, o njoj malo kasnije) prolaze kroz funkciju koja ih 2048 puta "melje" i daje jedan veliki <b>seed</b>. Iz njega se, po standardu BIP32, deterministički izvodi stablo ključeva: <b>ista fraza uvek daje iste adrese</b>, na bilo kom kompatibilnom novčaniku.</p>
+<p>To je ključna ideja:</p>
+<ul>
+<li><b>uređaj je zamenljiv, fraza nije;</b></li>
+<li>ako ti Trezor padne u more, kupiš novi, uneseš frazu i sve je tu;</li>
+<li>ako neko drugi dobije frazu, on uradi isto, samo na svom uređaju.</li>
+</ul>
+<h2>Lozinka, odnosno "25. reč"</h2>
+<p>BIP39 dozvoljava i dodatnu lozinku (passphrase). Trezor je opisuje ovako:</p>
+<ul>
+<li><b>svaka lozinka otvara potpuno drugi novčanik</b>, sa drugim adresama;</li>
+<li><b>svaka greška je takođe "ispravna"</b>: ako ukucaš veliko slovo umesto malog, otvoriće se prazan novčanik, bez poruke o grešci;</li>
+<li>uređaj lozinku <b>ne pamti</b>, i nema načina da se povrati.</li>
+</ul>
+<p>Trezor sam kaže da većini korisnika lozinka <b>nije potrebna</b>, jer dodaje još jednu stvar koju možeš da izgubiš. Ako je ipak koristiš, savet je:</p>
+<ul>
+<li>zapiši je tačno onako kako je kucaš (velika i mala slova, razmaci);</li>
+<li>čuvaj je <b>odvojeno</b> od fraze;</li>
+<li>uz nju zapiši poslednjih nekoliko znakova prve adrese tog novčanika, da kasnije proveriš da si u pravom.</li>
+</ul>
+<h2>Alternativa: podeljena rezerva</h2>
+<p>Noviji Trezor uređaji podržavaju <b>SLIP39 (Shamir) rezervu</b>: tajna se podeli na delove, na primer <b>2 od 3</b>.</p>
+<ul>
+<li>Bilo koja dva dela vraćaju novčanik.</li>
+<li>Jedan ukraden deo sam po sebi ne vredi ništa.</li>
+<li>Jedan izgubljen deo nije katastrofa.</li>
+</ul>
+<p>Za nekoga ko živi između broda i kuće, ovo rešava stari problem: <b>jedna kopija na jednom mestu je ili nebezbedna, ili ranjiva na požar i poplavu.</b></p>
+<h2>Gde ljudi zaista gube novac</h2>
+<p>Kriptografija iza ovoga se praktično ne može probiti grubom silom. Gubici dolaze odavde:</p>
+<h3>Digitalna kopija fraze</h3>
+<p>Fotografija u galeriji, beleška u telefonu, fajl u oblaku, poruka samom sebi. <b>Sve što je ikad bilo na uređaju povezanom na internet treba smatrati izloženim.</b> Trezor izričito savetuje: fraza samo na papiru ili metalu, nikad digitalno.</p>
+<h3>Unos fraze bilo gde osim u sam uređaj</h3>
+<p><b>Nijedan legitiman servis ti nikad neće tražiti seed frazu.</b> Ni podrška, ni "verifikacija", ni aplikacija. Trezor savetuje da je ne unosiš ni u Trezor Suite na računaru. Ko je traži, krade.</p>
+<h3>Lažni sajtovi i aplikacije</h3>
+<p>Reklama na pretrazi vodi na sajt koji izgleda kao pravi i nudi "ažuriranje" ili "oporavak". <b>Softver preuzimaj samo sa sajta koji sam ukucaš.</b></p>
+<h3>Adresa koju nisi proverio</h3>
+<p>Zlonamerni program može da zameni adresu u clipboardu. Postoji i "trovanje adresa": napadač ti pošalje sitnu transakciju sa adrese koja počinje i završava se isto kao prava, nadajući se da ćeš je kopirati iz istorije. <b>Pravilo: adresu primaoca proveri na ekranu samog uređaja, i to više od prvih i poslednjih par znakova.</b></p>
+<h3>Potpisivanje "na slepo"</h3>
+<p>Kod pametnih ugovora uređaj ponekad ne može lepo da prikaže šta tačno potpisuješ. <b>Ako ne razumeš šta odobravaš, ne odobravaj.</b></p>
+<h2>Kratka čeklista za mirnu glavu</h2>
+<p>Uz ADHD pomaže da ovo bude jedna kratka rutina, a ne stalna briga:</p>
+<ol>
+<li><b>Fraza postoji samo fizički</b>, na najmanje dva odvojena mesta.</li>
+<li><b>Nijedna kopija nije u telefonu, oblaku ni mejlu.</b></li>
+<li><b>Jednom u 6-12 meseci proveri rezervu</b> funkcijom "Check wallet backup" u Trezor Suite (provera ide na samom uređaju). Upiši podsetnik.</li>
+<li><b>Pre svake veće uplate pošalji mali probni iznos.</b></li>
+<li><b>Adresu uvek potvrdi na ekranu uređaja.</b></li>
+<li><b>Firmware i softver samo sa zvaničnog sajta.</b></li>
+<li>Razmisli: da ti se nešto desi, <b>da li bi bliska osoba znala kako da pristupi</b>, a da pritom ne zna ništa dok si tu? (Podeljena rezerva i zapečaćeno uputstvo pomažu.)</li>
+</ol>
+<h2>Kako da ovo zapamtiš</h2>
+<ol>
+<li><b>Novac je na blokčejnu, ključ je u uređaju, a fraza je rezerva ključa.</b></li>
+<li><b>Fraza vredi koliko i sve što imaš, zato nikad digitalno i nikad nikome.</b></li>
+<li><b>Najslabija karika je ekran koji nisi pogledao.</b></li>
+</ol>
+<p>Ovo je opšte objašnjenje, ne finansijski savet.</p>
+<h2>Izvori</h2>
+<ul>
+<li>BIP39, "Mnemonic code for generating deterministic keys": https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki</li>
+<li>BIP32, "Hierarchical Deterministic Wallets": https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki</li>
+<li>Trezor, "Passphrase FAQ: What every passphrase user should know": https://trezor.io/blog/security/passphrase-faq-what-every-passphrase-user-should-know</li>
+<li>Trezor, "What is a passphrase?": https://trezor.io/guides/backups-recovery/advanced-wallets/what-is-a-passphrase</li>
+<li>Trezor, "Protect Your Wealth: 7 Steps to Secure Your Wallet Backup": https://trezor.io/blog/security/protect-your-wealth-7-steps-to-secure-your-wallet-backup</li>
+</ul>]]></description>
+<content:encoded><![CDATA[<p>Tema iz osnova kriptovaluta: kako 12 ili 24 reči postanu ključevi, šta radi uređaj poput Trezora i gde ljudi stvarno gube novac. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>Novčić nije u uređaju, nego na blokčejnu.</b> Uređaj čuva samo tajnu iz koje se izračunavaju privatni ključevi i njome potpisuje transakcije.</li>
+<li><b>Seed fraza je cela tvoja imovina, zapisana rečima.</b> Ko ima tih 12 ili 24 reči, ima i sve adrese koje iz njih nastaju, bez uređaja i bez lozinke.</li>
+<li><b>Najveći rizik nije hakovanje kriptografije, nego ljudska greška.</b> Fotografija fraze, lažni sajt ili adresa koju nisi proverio na ekranu uređaja.</li>
+</ul>
+<h2>Gde je, u stvari, novac</h2>
+<p>Česta zabluda: "kripto mi je na Trezoru". Nije.</p>
+<p><b>Stanje svake adrese upisano je na javnom blokčejnu.</b> Hardverski novčanik ne čuva novčiće, nego <b>privatni ključ</b>, broj koji dokazuje da smeš da potrošiš ono što je na adresi.</p>
+<p>Kad šalješ transakciju:</p>
+<ul>
+<li>računar ili telefon pripremi transakciju;</li>
+<li>uređaj je prikaže na svom ekranu;</li>
+<li>ti potvrdiš dugmetom;</li>
+<li>uređaj je <b>potpiše iznutra</b> i vrati samo potpis.</li>
+</ul>
+<p><b>Privatni ključ nikad ne napušta uređaj.</b> Zato je hardverski novčanik bezbedniji od aplikacije na telefonu: čak i ako je računar zaražen, napadač ne može da izvuče ključ.</p>
+<h2>Kako 12 reči postanu ključevi</h2>
+<p>Ovo je opisano u javnom standardu <b>BIP39</b>. Ide u nekoliko koraka.</p>
+<h3>1. Slučajan broj</h3>
+<p>Uređaj prvo napravi veliki slučajan broj (entropiju), od 128 do 256 bita. Za 12 reči to je 128 bita, za 24 reči 256 bita.</p>
+<h3>2. Kontrolni zbir</h3>
+<p>Na taj broj se doda nekoliko bitova kontrolnog zbira (za 12 reči to su 4 bita). <b>Zato novčanik često odmah primeti kad pogrešno ukucaš reč</b>: kontrolni zbir se ne slaže.</p>
+<h3>3. Reči</h3>
+<p>Sve se iseče na delove od po 11 bita. Svaki deo je broj od 0 do 2047, a svaki broj je jedna reč sa <b>standardne liste od 2048 engleskih reči</b>. Lista je napravljena tako da su <b>dovoljna prva četiri slova</b> da se reč jednoznačno prepozna.</p>
+<h3>4. Od reči do ključeva</h3>
+<p>Reči (i opciona lozinka, o njoj malo kasnije) prolaze kroz funkciju koja ih 2048 puta "melje" i daje jedan veliki <b>seed</b>. Iz njega se, po standardu BIP32, deterministički izvodi stablo ključeva: <b>ista fraza uvek daje iste adrese</b>, na bilo kom kompatibilnom novčaniku.</p>
+<p>To je ključna ideja:</p>
+<ul>
+<li><b>uređaj je zamenljiv, fraza nije;</b></li>
+<li>ako ti Trezor padne u more, kupiš novi, uneseš frazu i sve je tu;</li>
+<li>ako neko drugi dobije frazu, on uradi isto, samo na svom uređaju.</li>
+</ul>
+<h2>Lozinka, odnosno "25. reč"</h2>
+<p>BIP39 dozvoljava i dodatnu lozinku (passphrase). Trezor je opisuje ovako:</p>
+<ul>
+<li><b>svaka lozinka otvara potpuno drugi novčanik</b>, sa drugim adresama;</li>
+<li><b>svaka greška je takođe "ispravna"</b>: ako ukucaš veliko slovo umesto malog, otvoriće se prazan novčanik, bez poruke o grešci;</li>
+<li>uređaj lozinku <b>ne pamti</b>, i nema načina da se povrati.</li>
+</ul>
+<p>Trezor sam kaže da većini korisnika lozinka <b>nije potrebna</b>, jer dodaje još jednu stvar koju možeš da izgubiš. Ako je ipak koristiš, savet je:</p>
+<ul>
+<li>zapiši je tačno onako kako je kucaš (velika i mala slova, razmaci);</li>
+<li>čuvaj je <b>odvojeno</b> od fraze;</li>
+<li>uz nju zapiši poslednjih nekoliko znakova prve adrese tog novčanika, da kasnije proveriš da si u pravom.</li>
+</ul>
+<h2>Alternativa: podeljena rezerva</h2>
+<p>Noviji Trezor uređaji podržavaju <b>SLIP39 (Shamir) rezervu</b>: tajna se podeli na delove, na primer <b>2 od 3</b>.</p>
+<ul>
+<li>Bilo koja dva dela vraćaju novčanik.</li>
+<li>Jedan ukraden deo sam po sebi ne vredi ništa.</li>
+<li>Jedan izgubljen deo nije katastrofa.</li>
+</ul>
+<p>Za nekoga ko živi između broda i kuće, ovo rešava stari problem: <b>jedna kopija na jednom mestu je ili nebezbedna, ili ranjiva na požar i poplavu.</b></p>
+<h2>Gde ljudi zaista gube novac</h2>
+<p>Kriptografija iza ovoga se praktično ne može probiti grubom silom. Gubici dolaze odavde:</p>
+<h3>Digitalna kopija fraze</h3>
+<p>Fotografija u galeriji, beleška u telefonu, fajl u oblaku, poruka samom sebi. <b>Sve što je ikad bilo na uređaju povezanom na internet treba smatrati izloženim.</b> Trezor izričito savetuje: fraza samo na papiru ili metalu, nikad digitalno.</p>
+<h3>Unos fraze bilo gde osim u sam uređaj</h3>
+<p><b>Nijedan legitiman servis ti nikad neće tražiti seed frazu.</b> Ni podrška, ni "verifikacija", ni aplikacija. Trezor savetuje da je ne unosiš ni u Trezor Suite na računaru. Ko je traži, krade.</p>
+<h3>Lažni sajtovi i aplikacije</h3>
+<p>Reklama na pretrazi vodi na sajt koji izgleda kao pravi i nudi "ažuriranje" ili "oporavak". <b>Softver preuzimaj samo sa sajta koji sam ukucaš.</b></p>
+<h3>Adresa koju nisi proverio</h3>
+<p>Zlonamerni program može da zameni adresu u clipboardu. Postoji i "trovanje adresa": napadač ti pošalje sitnu transakciju sa adrese koja počinje i završava se isto kao prava, nadajući se da ćeš je kopirati iz istorije. <b>Pravilo: adresu primaoca proveri na ekranu samog uređaja, i to više od prvih i poslednjih par znakova.</b></p>
+<h3>Potpisivanje "na slepo"</h3>
+<p>Kod pametnih ugovora uređaj ponekad ne može lepo da prikaže šta tačno potpisuješ. <b>Ako ne razumeš šta odobravaš, ne odobravaj.</b></p>
+<h2>Kratka čeklista za mirnu glavu</h2>
+<p>Uz ADHD pomaže da ovo bude jedna kratka rutina, a ne stalna briga:</p>
+<ol>
+<li><b>Fraza postoji samo fizički</b>, na najmanje dva odvojena mesta.</li>
+<li><b>Nijedna kopija nije u telefonu, oblaku ni mejlu.</b></li>
+<li><b>Jednom u 6-12 meseci proveri rezervu</b> funkcijom "Check wallet backup" u Trezor Suite (provera ide na samom uređaju). Upiši podsetnik.</li>
+<li><b>Pre svake veće uplate pošalji mali probni iznos.</b></li>
+<li><b>Adresu uvek potvrdi na ekranu uređaja.</b></li>
+<li><b>Firmware i softver samo sa zvaničnog sajta.</b></li>
+<li>Razmisli: da ti se nešto desi, <b>da li bi bliska osoba znala kako da pristupi</b>, a da pritom ne zna ništa dok si tu? (Podeljena rezerva i zapečaćeno uputstvo pomažu.)</li>
+</ol>
+<h2>Kako da ovo zapamtiš</h2>
+<ol>
+<li><b>Novac je na blokčejnu, ključ je u uređaju, a fraza je rezerva ključa.</b></li>
+<li><b>Fraza vredi koliko i sve što imaš, zato nikad digitalno i nikad nikome.</b></li>
+<li><b>Najslabija karika je ekran koji nisi pogledao.</b></li>
+</ol>
+<p>Ovo je opšte objašnjenje, ne finansijski savet.</p>
+<h2>Izvori</h2>
+<ul>
+<li>BIP39, "Mnemonic code for generating deterministic keys": https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki</li>
+<li>BIP32, "Hierarchical Deterministic Wallets": https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki</li>
+<li>Trezor, "Passphrase FAQ: What every passphrase user should know": https://trezor.io/blog/security/passphrase-faq-what-every-passphrase-user-should-know</li>
+<li>Trezor, "What is a passphrase?": https://trezor.io/guides/backups-recovery/advanced-wallets/what-is-a-passphrase</li>
+<li>Trezor, "Protect Your Wealth: 7 Steps to Secure Your Wallet Backup": https://trezor.io/blog/security/protect-your-wealth-7-steps-to-secure-your-wallet-backup</li>
+</ul>]]></content:encoded>
+</item>
 <item>
 <title>Duže zdravo, ne samo duže: ključne ideje iz knjige Outlive</title>
 <link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-03</link>
