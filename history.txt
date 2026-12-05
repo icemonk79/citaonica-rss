@@ -13,4 +13,5 @@
 2026-11-28  knjiga  The Checklist Manifesto (Atul Gawande, 2009)  — greške iz neveštine, B-17, Pronovost, hirurška čeklista SZO, READ-DO/DO-CONFIRM + primena na brod/IT i ADHD
 2026-12-02  tema  Ajnštajn u tvom GPS prijemniku: zašto satelitski satovi moraju da kasne namerno  — istorija i nauka: GPS kao sat, 7/45/38 mikrosekundi, ispravka 10,23 MHz, Sagnac, spoofing i GNSS na brodu
 2026-12-03  knjiga  Outlive: The Science and Art of Longevity (Peter Attia, Bill Gifford, 2023)  — Medicina 3.0, četiri jahača, apoB/krvni sudovi, 4 stuba vežbanja (zona 2, VO2 max, snaga, stabilnost), dekatlon stogodišnjaka + primena uz ADHD
-2026-12-04  tema  Seed fraza bez misterije: šta zapravo čuva tvoj hardverski novčanik  — osnove kriptovaluta: BIP39 (entropija, kontrolni zbir, 2048 reči), BIP32, passphrase, SLIP39 2-od-3, phishing/trovanje adresa/blind signing + čeklista\n
+2026-12-04  tema  Seed fraza bez misterije: šta zapravo čuva tvoj hardverski novčanik  — osnove kriptovaluta: BIP39 (entropija, kontrolni zbir, 2048 reči), BIP32, passphrase, SLIP39 2-od-3, phishing/trovanje adresa/blind signing + čeklista
+2026-12-05  knjiga  Four Thousand Weeks: Time Management for Mortals (Oliver Burkeman, 2021)  — zamka efikasnosti, biranje kao odricanje, pažnja, strpljenje (Helsinki autobus), deset alata (fiksni obim, jedno po jedno, lista urađenog) + primena uz ADHD i IT posao
