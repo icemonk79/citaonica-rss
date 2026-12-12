@@ -5,7 +5,191 @@
 <link>https://icemonk79.github.io/citaonica-rss/</link>
 <description>Dnevni sažeci knjiga i kratka objašnjenja tema, pisani da se lakše čitaju</description>
 <language>sr</language>
-<lastBuildDate>Fri, 11 Dec 2026 06:28:21 +0100</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 06:26:15 +0100</lastBuildDate>
+<item>
+<title>DNS: imenik interneta i zašto je omiljena meta napada</title>
+<link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-12</link>
+<guid isPermaLink="false">citaonica-2026-12-12</guid>
+<pubDate>Sat, 12 Dec 2026 06:26:15 +0100</pubDate>
+<description><![CDATA[<p>O čemu je: kako računar pretvara ime poput google.com u adresu, gde taj sistem puca i šta to znači za brodsku i kućnu mrežu. Tema: mreže i bezbednost. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>Skoro svaka veza počinje DNS upitom.</b> Ko kontroliše odgovor na taj upit, kontroliše kuda saobraćaj ide.</li>
+<li><b>DNS je napravljen za poverenje, ne za bezbednost.</b> Trovanje keša, otmica i tunelovanje koriste upravo tu slabost.</li>
+<li><b>Na brodu je DNS i alat i rupa.</b> Pravilno podešen resolver i firewall daju filter, uštedu protoka i vidljivost; loše podešen daje zaobilaznicu oko svih pravila.</li>
+</ul>
+<h2>Šta DNS zapravo radi</h2>
+<p>Računari ne razgovaraju preko imena, nego preko IP adresa. <b>DNS (Domain Name System) je imenik koji ime pretvara u adresu.</b> Osnovna pravila opisana su još 1987. u RFC 1034 i RFC 1035, i u suštini važe i danas.</p>
+<p>Kada otkucaš neku adresu, dešava se otprilike ovo:</p>
+<ul>
+<li><b>Tvoj uređaj pita lokalni resolver</b> (obično ruter, firewall ili server koji je dobio preko DHCP-a).</li>
+<li><b>Resolver, ako nema odgovor u kešu, kreće od vrha:</b> pita root servere ko zna za .com, pa servere za .com ko zna za google.com, pa autoritativni server tog domena.</li>
+<li><b>Odgovor se vraća i pamti u kešu</b> onoliko dugo koliko kaže TTL (time to live) u zapisu.</li>
+</ul>
+<p>Dve vrste servera vredi razlikovati:</p>
+<ul>
+<li><b>Rekurzivni resolver</b> radi posao traženja za klijente.</li>
+<li><b>Autoritativni server</b> je izvor istine za jedan domen.</li>
+</ul>
+<h3>Zašto je keš važan na brodu</h3>
+<p>Na satelitskoj vezi svaki povratni put košta vreme. Na GEO VSAT-u kašnjenje je stotine milisekundi po upitu, a jedna stranica može da traži desetine imena. <b>Lokalni keširajući resolver na brodu štedi i vreme i protok</b>, jer se popularna imena razreše jednom, a ne za svaki uređaj posebno.</p>
+<h2>Prvi problem: DNS veruje prvom odgovoru</h2>
+<p>Klasični DNS radi preko UDP-a, bez šifrovanja i bez potpisa. Resolver pošalje upit i prihvati odgovor koji se poklapa po nekoliko polja, pre svega po 16-bitnom ID-u transakcije i portu.</p>
+<p><b>Trovanje keša (cache poisoning)</b> znači da napadač podmetne lažan odgovor pre pravog. Ako uspe, resolver pamti pogrešnu adresu i šalje sve korisnike na nju dok traje TTL.</p>
+<p>Godine 2008. istraživač Dan Kaminsky pokazao je da je takav napad mnogo lakši nego što se mislilo. <b>Proizvođači su tada koordinisano izbacili zakrpe</b> (CERT beleška VU#800113), a glavna odbrana bila je nasumičan izvorni port, da napadač mora da pogodi mnogo više od samog ID-a.</p>
+<h2>Drugi problem: ko god je na putu, vidi i menja</h2>
+<p>Pošto je klasičan DNS nešifrovan:</p>
+<ul>
+<li><b>svako na putu vidi koje domene posećuješ</b>, čak i kada je sam sajt na HTTPS-u;</li>
+<li><b>zlonamerni Wi-Fi ili kompromitovan ruter može da vrati lažne adrese</b> (DNS hijacking), na primer za stranicu banke ili za update servere.</li>
+</ul>
+<h3>Odgovori koje danas imamo</h3>
+<ul>
+<li><b>DNSSEC</b> (RFC 4033 i srodni, 2005) dodaje digitalne potpise zapisima. Resolver može da proveri da odgovor zaista dolazi od vlasnika domena. Ne krije sadržaj, ali sprečava podmetanje.</li>
+<li><b>DNS over TLS, DoT</b> (RFC 7858, 2016) šifruje upite na posebnom portu 853.</li>
+<li><b>DNS over HTTPS, DoH</b> (RFC 8484, 2018) šifruje upite i šalje ih kao običan HTTPS na port 443.</li>
+</ul>
+<p><b>Kvaka za administratora:</b> DoH izgleda kao običan web saobraćaj. Ako browser ili aplikacija sami koriste spoljni DoH server, tvoj lokalni DNS filter ih više ne vidi.</p>
+<h2>Treći problem: DNS kao tajni tunel</h2>
+<p>DNS je skoro uvek dozvoljen, čak i u najstrožim mrežama, jer bez njega ništa ne radi. Zato ga napadači koriste kao kanal.</p>
+<p><b>DNS tunelovanje</b> znači da se podaci upakuju u imena koja se traže (npr. dugi nasumični poddomeni) i u odgovore. MITRE ATT&amp;CK ovo vodi kao tehniku T1071.004: zlonamerni softver komunicira sa svojim serverom preko DNS-a.</p>
+<p>Isti trik postoji i u "kućnoj" varijanti: <b>postoje alati koji preko DNS-a zaobilaze captive portal</b> na plaćenom Wi-Fi-ju. Na brodu, gde je posadi ili gostima internet ograničen po paketima, to je realan scenario.</p>
+<p>Znaci da nešto tuneluje:</p>
+<ul>
+<li><b>neuobičajeno mnogo upita od jednog uređaja</b>;</li>
+<li><b>vrlo dugi i nasumični poddomeni</b> za isti domen;</li>
+<li><b>mnogo TXT ili NULL upita</b>, kojih normalan korisnik skoro da nema.</li>
+</ul>
+<h2>Kako ovo primeniti na brodu i kod kuće</h2>
+<h3>Jedan resolver za sve</h3>
+<ul>
+<li><b>Neka svi klijenti dobijaju samo lokalni resolver</b> preko DHCP-a (firewall ili interni server).</li>
+<li><b>Blokiraj izlazni DNS (port 53, TCP i UDP) ka internetu za sve osim samog resolvera.</b> Tako uređaj sa "zakucanim" 8.8.8.8 ne može da zaobiđe filter.</li>
+<li><b>Blokiraj izlazni DoT (port 853)</b> za klijente, osim ako ga namerno ne koristiš.</li>
+<li><b>Za DoH koristi kategoriju ili listu poznatih DoH servera</b> na firewallu, i isključi DoH politikom u browserima na brodskim računarima.</li>
+</ul>
+<h3>Filter i vidljivost</h3>
+<ul>
+<li>FortiGate ima <b>DNS filter profil</b> koji blokira kategorije domena i poznate zlonamerne domene već na nivou DNS-a, pre nego što se veza uopšte otvori.</li>
+<li><b>Loguj DNS upite po VLAN-u.</b> Kada gostujući laptop odjednom šalje hiljade čudnih upita, to se prvo vidi u DNS logu.</li>
+<li><b>Odvoji resolver za mostovsku i OT mrežu</b> ili im dozvoli samo domene koji im zaista trebaju (update serveri proizvođača, ECDIS servisi). Što manje imena, to manje prostora za iznenađenje.</li>
+</ul>
+<h3>Kod kuće</h3>
+<ul>
+<li>Proveri da ruter koristi resolver koji ti je poznat, i da DNS podešavanja nisu menjana bez tvog znanja.</li>
+<li>Promeni podrazumevanu lozinku rutera i ažuriraj firmware: <b>otmica DNS-a preko slabog rutera je jedan od klasičnih napada na kućne mreže.</b></li>
+</ul>
+<h3>Brza provera za sutra</h3>
+<ul>
+<li><b>nslookup ime.domena</b> pokazuje koji server odgovara i šta vraća.</li>
+<li>Uporedi odgovor lokalnog resolvera sa odgovorom poznatog javnog resolvera. Ako se adrese razlikuju, a nemaš split DNS namerno, istraži zašto.</li>
+</ul>
+<h2>Šta da zapamtiš</h2>
+<ul>
+<li><b>DNS je prvi korak skoro svake veze</b>, pa je i prvo mesto za filter, keš i nadzor.</li>
+<li><b>Klasičan DNS nije ni šifrovan ni potpisan</b>; DNSSEC štiti od podmetanja, DoT i DoH od prisluškivanja.</li>
+<li><b>Na brodu: jedan resolver, izlazni 53 i 853 zatvoreni za klijente, DNS logovi uključeni.</b> To zatvara većinu zaobilaznica i daje ti vidljivost bez novog hardvera.</li>
+</ul>
+<h2>Izvori</h2>
+<ul>
+<li>RFC 1034, Domain Names - Concepts and Facilities (1987): https://www.rfc-editor.org/rfc/rfc1034</li>
+<li>RFC 4033, DNS Security Introduction and Requirements (2005): https://www.rfc-editor.org/rfc/rfc4033</li>
+<li>RFC 7858, DNS over TLS (2016): https://www.rfc-editor.org/rfc/rfc7858</li>
+<li>RFC 8484, DNS Queries over HTTPS (2018): https://www.rfc-editor.org/rfc/rfc8484</li>
+<li>CERT/CC VU#800113, DNS cache poisoning (Kaminsky, 2008): https://www.kb.cert.org/vuls/id/800113</li>
+<li>MITRE ATT&amp;CK T1071.004, Application Layer Protocol: DNS: https://attack.mitre.org/techniques/T1071/004/</li>
+<li>Fortinet, FortiGate DNS filter: https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/320193/dns-filter</li>
+</ul>]]></description>
+<content:encoded><![CDATA[<p>O čemu je: kako računar pretvara ime poput google.com u adresu, gde taj sistem puca i šta to znači za brodsku i kućnu mrežu. Tema: mreže i bezbednost. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>Skoro svaka veza počinje DNS upitom.</b> Ko kontroliše odgovor na taj upit, kontroliše kuda saobraćaj ide.</li>
+<li><b>DNS je napravljen za poverenje, ne za bezbednost.</b> Trovanje keša, otmica i tunelovanje koriste upravo tu slabost.</li>
+<li><b>Na brodu je DNS i alat i rupa.</b> Pravilno podešen resolver i firewall daju filter, uštedu protoka i vidljivost; loše podešen daje zaobilaznicu oko svih pravila.</li>
+</ul>
+<h2>Šta DNS zapravo radi</h2>
+<p>Računari ne razgovaraju preko imena, nego preko IP adresa. <b>DNS (Domain Name System) je imenik koji ime pretvara u adresu.</b> Osnovna pravila opisana su još 1987. u RFC 1034 i RFC 1035, i u suštini važe i danas.</p>
+<p>Kada otkucaš neku adresu, dešava se otprilike ovo:</p>
+<ul>
+<li><b>Tvoj uređaj pita lokalni resolver</b> (obično ruter, firewall ili server koji je dobio preko DHCP-a).</li>
+<li><b>Resolver, ako nema odgovor u kešu, kreće od vrha:</b> pita root servere ko zna za .com, pa servere za .com ko zna za google.com, pa autoritativni server tog domena.</li>
+<li><b>Odgovor se vraća i pamti u kešu</b> onoliko dugo koliko kaže TTL (time to live) u zapisu.</li>
+</ul>
+<p>Dve vrste servera vredi razlikovati:</p>
+<ul>
+<li><b>Rekurzivni resolver</b> radi posao traženja za klijente.</li>
+<li><b>Autoritativni server</b> je izvor istine za jedan domen.</li>
+</ul>
+<h3>Zašto je keš važan na brodu</h3>
+<p>Na satelitskoj vezi svaki povratni put košta vreme. Na GEO VSAT-u kašnjenje je stotine milisekundi po upitu, a jedna stranica može da traži desetine imena. <b>Lokalni keširajući resolver na brodu štedi i vreme i protok</b>, jer se popularna imena razreše jednom, a ne za svaki uređaj posebno.</p>
+<h2>Prvi problem: DNS veruje prvom odgovoru</h2>
+<p>Klasični DNS radi preko UDP-a, bez šifrovanja i bez potpisa. Resolver pošalje upit i prihvati odgovor koji se poklapa po nekoliko polja, pre svega po 16-bitnom ID-u transakcije i portu.</p>
+<p><b>Trovanje keša (cache poisoning)</b> znači da napadač podmetne lažan odgovor pre pravog. Ako uspe, resolver pamti pogrešnu adresu i šalje sve korisnike na nju dok traje TTL.</p>
+<p>Godine 2008. istraživač Dan Kaminsky pokazao je da je takav napad mnogo lakši nego što se mislilo. <b>Proizvođači su tada koordinisano izbacili zakrpe</b> (CERT beleška VU#800113), a glavna odbrana bila je nasumičan izvorni port, da napadač mora da pogodi mnogo više od samog ID-a.</p>
+<h2>Drugi problem: ko god je na putu, vidi i menja</h2>
+<p>Pošto je klasičan DNS nešifrovan:</p>
+<ul>
+<li><b>svako na putu vidi koje domene posećuješ</b>, čak i kada je sam sajt na HTTPS-u;</li>
+<li><b>zlonamerni Wi-Fi ili kompromitovan ruter može da vrati lažne adrese</b> (DNS hijacking), na primer za stranicu banke ili za update servere.</li>
+</ul>
+<h3>Odgovori koje danas imamo</h3>
+<ul>
+<li><b>DNSSEC</b> (RFC 4033 i srodni, 2005) dodaje digitalne potpise zapisima. Resolver može da proveri da odgovor zaista dolazi od vlasnika domena. Ne krije sadržaj, ali sprečava podmetanje.</li>
+<li><b>DNS over TLS, DoT</b> (RFC 7858, 2016) šifruje upite na posebnom portu 853.</li>
+<li><b>DNS over HTTPS, DoH</b> (RFC 8484, 2018) šifruje upite i šalje ih kao običan HTTPS na port 443.</li>
+</ul>
+<p><b>Kvaka za administratora:</b> DoH izgleda kao običan web saobraćaj. Ako browser ili aplikacija sami koriste spoljni DoH server, tvoj lokalni DNS filter ih više ne vidi.</p>
+<h2>Treći problem: DNS kao tajni tunel</h2>
+<p>DNS je skoro uvek dozvoljen, čak i u najstrožim mrežama, jer bez njega ništa ne radi. Zato ga napadači koriste kao kanal.</p>
+<p><b>DNS tunelovanje</b> znači da se podaci upakuju u imena koja se traže (npr. dugi nasumični poddomeni) i u odgovore. MITRE ATT&amp;CK ovo vodi kao tehniku T1071.004: zlonamerni softver komunicira sa svojim serverom preko DNS-a.</p>
+<p>Isti trik postoji i u "kućnoj" varijanti: <b>postoje alati koji preko DNS-a zaobilaze captive portal</b> na plaćenom Wi-Fi-ju. Na brodu, gde je posadi ili gostima internet ograničen po paketima, to je realan scenario.</p>
+<p>Znaci da nešto tuneluje:</p>
+<ul>
+<li><b>neuobičajeno mnogo upita od jednog uređaja</b>;</li>
+<li><b>vrlo dugi i nasumični poddomeni</b> za isti domen;</li>
+<li><b>mnogo TXT ili NULL upita</b>, kojih normalan korisnik skoro da nema.</li>
+</ul>
+<h2>Kako ovo primeniti na brodu i kod kuće</h2>
+<h3>Jedan resolver za sve</h3>
+<ul>
+<li><b>Neka svi klijenti dobijaju samo lokalni resolver</b> preko DHCP-a (firewall ili interni server).</li>
+<li><b>Blokiraj izlazni DNS (port 53, TCP i UDP) ka internetu za sve osim samog resolvera.</b> Tako uređaj sa "zakucanim" 8.8.8.8 ne može da zaobiđe filter.</li>
+<li><b>Blokiraj izlazni DoT (port 853)</b> za klijente, osim ako ga namerno ne koristiš.</li>
+<li><b>Za DoH koristi kategoriju ili listu poznatih DoH servera</b> na firewallu, i isključi DoH politikom u browserima na brodskim računarima.</li>
+</ul>
+<h3>Filter i vidljivost</h3>
+<ul>
+<li>FortiGate ima <b>DNS filter profil</b> koji blokira kategorije domena i poznate zlonamerne domene već na nivou DNS-a, pre nego što se veza uopšte otvori.</li>
+<li><b>Loguj DNS upite po VLAN-u.</b> Kada gostujući laptop odjednom šalje hiljade čudnih upita, to se prvo vidi u DNS logu.</li>
+<li><b>Odvoji resolver za mostovsku i OT mrežu</b> ili im dozvoli samo domene koji im zaista trebaju (update serveri proizvođača, ECDIS servisi). Što manje imena, to manje prostora za iznenađenje.</li>
+</ul>
+<h3>Kod kuće</h3>
+<ul>
+<li>Proveri da ruter koristi resolver koji ti je poznat, i da DNS podešavanja nisu menjana bez tvog znanja.</li>
+<li>Promeni podrazumevanu lozinku rutera i ažuriraj firmware: <b>otmica DNS-a preko slabog rutera je jedan od klasičnih napada na kućne mreže.</b></li>
+</ul>
+<h3>Brza provera za sutra</h3>
+<ul>
+<li><b>nslookup ime.domena</b> pokazuje koji server odgovara i šta vraća.</li>
+<li>Uporedi odgovor lokalnog resolvera sa odgovorom poznatog javnog resolvera. Ako se adrese razlikuju, a nemaš split DNS namerno, istraži zašto.</li>
+</ul>
+<h2>Šta da zapamtiš</h2>
+<ul>
+<li><b>DNS je prvi korak skoro svake veze</b>, pa je i prvo mesto za filter, keš i nadzor.</li>
+<li><b>Klasičan DNS nije ni šifrovan ni potpisan</b>; DNSSEC štiti od podmetanja, DoT i DoH od prisluškivanja.</li>
+<li><b>Na brodu: jedan resolver, izlazni 53 i 853 zatvoreni za klijente, DNS logovi uključeni.</b> To zatvara većinu zaobilaznica i daje ti vidljivost bez novog hardvera.</li>
+</ul>
+<h2>Izvori</h2>
+<ul>
+<li>RFC 1034, Domain Names - Concepts and Facilities (1987): https://www.rfc-editor.org/rfc/rfc1034</li>
+<li>RFC 4033, DNS Security Introduction and Requirements (2005): https://www.rfc-editor.org/rfc/rfc4033</li>
+<li>RFC 7858, DNS over TLS (2016): https://www.rfc-editor.org/rfc/rfc7858</li>
+<li>RFC 8484, DNS Queries over HTTPS (2018): https://www.rfc-editor.org/rfc/rfc8484</li>
+<li>CERT/CC VU#800113, DNS cache poisoning (Kaminsky, 2008): https://www.kb.cert.org/vuls/id/800113</li>
+<li>MITRE ATT&amp;CK T1071.004, Application Layer Protocol: DNS: https://attack.mitre.org/techniques/T1071/004/</li>
+<li>Fortinet, FortiGate DNS filter: https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/320193/dns-filter</li>
+</ul>]]></content:encoded>
+</item>
 <item>
 <title>Peak: zašto godine iskustva ne prave stručnjaka</title>
 <link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-11</link>
@@ -2868,140 +3052,6 @@
 <li><a href="https://en.wikipedia.org/wiki/International_Ship_and_Port_Facility_Security_Code">Wikipedia - ISPS kodeks</a></li>
 <li><a href="https://en.wikipedia.org/wiki/International_Safety_Management_Code">Wikipedia - ISM kodeks</a></li>
 <li><a href="https://en.wikipedia.org/wiki/STCW_Convention">Wikipedia - STCW</a></li>
-</ul>]]></content:encoded>
-</item>
-<item>
-<title>Kako da naučeno ostane u glavi</title>
-<link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-11-26</link>
-<guid isPermaLink="false">citaonica-2026-11-26</guid>
-<pubDate>Thu, 26 Nov 2026 06:20:52 +0100</pubDate>
-<description><![CDATA[<p>Peter C. Brown, Henry L. Roediger III i Mark A. McDaniel, <i>Make It Stick: The Science of Successful Learning</i> (2014). Čitanje: oko 8 minuta.</p>
-<h2>Ukratko</h2>
-<ul>
-<li><b>Prisećanje uči bolje od ponovnog čitanja.</b> Kad pokušaš da izvučeš nešto iz glave, učvršćuješ to sećanje. Kad samo ponovo čitaš, uglavnom stičeš osećaj da znaš.</li>
-<li><b>Učenje koje je malo teže obično traje duže.</b> Razmak između ponavljanja, mešanje tipova zadataka i trud da se setiš deluju sporije, ali daju trajnije znanje.</li>
-<li><b>Osećaj da znaš često vara.</b> Poznatost teksta nije isto što i znanje, pa ti treba provera, a ne utisak.</li>
-</ul>
-<p>Ovo je dobar nastavak priče o <i>Dubokom radu</i>: tamo je tema bila kako da ostaneš u zadatku, ovde <b>kako da ono što si učio i ostane s tobom</b>.</p>
-<h2>O knjizi</h2>
-<p>Dvojica autora, Roediger i McDaniel, su kognitivni psiholozi koji decenijama istražuju pamćenje i učenje. Treći, Brown, je pisac koji je to istraživanje pretočio u priče: o pilotima, lekarima, studentima, sportistima. Knjiga nije zbirka trikova, nego pokušaj da se objasni <b>šta istraživanja kažu o tome kako ljudi zaista uče</b>.</p>
-<p>Glavna poruka je neprijatna: mnoge navike koje ljudi smatraju dobrim učenjem, kao što su ponovno čitanje, podvlačenje i "bubanje" pred ispit, daju slabe dugoročne rezultate.</p>
-<h2>Šta knjiga tvrdi</h2>
-<h3>1. Prisećanje je samo po sebi učenje</h3>
-<p>Autori se oslanjaju na takozvani <b>efekat testiranja</b> (<i>testing effect</i>), na kome je Roediger radio sa saradnicima. Ideja: test nije samo merenje znanja. <b>Sam čin prisećanja menja pamćenje</b> i čini ga trajnijim.</p>
-<p>Zato knjiga preporučuje <b>vežbu prisećanja</b> (<i>retrieval practice</i>): zatvori knjigu i pokušaj da kažeš ili napišeš šta si upravo pročitao. Kratki kvizovi, kartice sa pitanjima, objašnjavanje drugome.</p>
-<h3>2. Razmak između ponavljanja</h3>
-<p><b>Raspoređeno ponavljanje</b> (<i>spaced practice</i>) znači da se istoj stvari vraćaš posle pauze, kad si je već malo zaboravio. Taj mali zaborav je deo procesa: napor da se ponovo setiš jača trag.</p>
-<p>Suprotnost je <b>zbijeno učenje</b> (<i>massed practice</i>), sve odjednom. Ono daje brz osećaj napretka, ali se brže i gubi.</p>
-<h3>3. Mešanje umesto blokova</h3>
-<p>Kad vežbaš jedan tip zadatka za drugim (deset istih, pa deset drugih), deluje kao da ide glatko. Knjiga opisuje <b>mešanje</b> (<i>interleaving</i>): različiti tipovi zadataka izmešani. Teže je, ali te tera da svaki put prepoznaš <b>koja vrsta problema je pred tobom</b> i koje rešenje joj pripada. To je veština koja ti treba u stvarnom životu, gde problemi ne dolaze poređani po poglavljima.</p>
-<p>Slično važi i za <b>raznovrsnu vežbu</b>: isti posao u različitim uslovima.</p>
-<h3>4. Poželjne teškoće</h3>
-<p>Pojam <b>poželjne teškoće</b> (<i>desirable difficulties</i>) potiče od psihologa Roberta Bjorka. Poenta: neke prepreke u učenju, one koje možeš da savladaš uz trud, <b>usporavaju napredak u trenutku, a poboljšavaju trajno pamćenje</b>. Prisećanje, razmak i mešanje su sve primeri toga.</p>
-<p>Važno: nije svaka teškoća korisna. Teškoća koju ne možeš da savladaš samo frustrira.</p>
-<h3>5. Iluzija znanja</h3>
-<p>Kad tekst čitaš drugi ili treći put, postaje ti poznat i lako se čita. Mozak tu lakoću tumači kao znanje. Autori to zovu <b>iluzijom znanja</b>. Lek je <b>kalibracija</b>: proveri sebe testom ili pitanjima, pa uporedi šta misliš da znaš sa onim što stvarno znaš.</p>
-<h3>6. Ostale tehnike iz knjige</h3>
-<ul>
-<li><b>Generisanje:</b> pokušaj da rešiš problem ili odgovoriš pre nego što ti neko pokaže rešenje. Čak i pogrešan pokušaj pripremi mozak za pravi odgovor.</li>
-<li><b>Elaboracija:</b> poveži novo sa onim što već znaš, objasni svojim rečima, nađi primer iz svog života.</li>
-<li><b>Refleksija:</b> posle posla ili učenja zapitaj se šta je prošlo dobro, šta nije, šta bi sledeći put uradio drugačije.</li>
-<li><b>Mentalni modeli i pravila:</b> traži opšte pravilo iza primera, a ne samo pojedinačne činjenice.</li>
-</ul>
-<h3>7. Stilovi učenja</h3>
-<p>Knjiga se kritički osvrće na popularnu ideju da je neko "vizuelni" ili "auditivni" tip i da mora tako da uči. Autori navode da <b>nema dobrih dokaza da prilagođavanje nastave takvom "stilu" poboljšava učenje</b>. Korisnije je da sadržaj predstaviš na način koji mu odgovara i da koristiš tehnike iznad.</p>
-<h2>Kako da ovo primeniš</h2>
-<p>Ovaj deo je moja primena, ne citat iz knjige.</p>
-<h3>Uz ADHD</h3>
-<ul>
-<li><b>Kratke runde, pa pitanje.</b> Pročitaj jedan odeljak (deset do petnaest minuta), zatvori ga i napiši tri rečenice o tome šta je bilo. To je vežba prisećanja i ujedno pauza koja vraća pažnju.</li>
-<li><b>Pitanja umesto podvlačenja.</b> Na margini ili u beleškama piši pitanja, ne žute linije. Sutra odgovaraš na pitanja bez gledanja.</li>
-<li><b>Razmak bez pamćenja rasporeda.</b> Ne moraš sam da pamtiš kad šta ponavljaš. Aplikacije za kartice sa raspoređenim ponavljanjem (na primer Anki) to rade umesto tebe.</li>
-<li><b>Mešanje protiv dosade.</b> Mešanje tema nije samo dobro za pamćenje, nego i razbija monotoniju koja ADHD mozak brzo gubi.</li>
-</ul>
-<h3>Za tehnički posao</h3>
-<p>Ako učiš FortiGate pravila, Starlink podešavanja ili nove Windows zakrpe:</p>
-<ul>
-<li><b>Pre nego što pogledaš dokumentaciju, pokušaj sam.</b> Kako bi ti napisao ovo pravilo? Pa uporedi sa zvaničnim rešenjem.</li>
-<li><b>Napravi kartice za stvari koje stalno guglaš:</b> komande, portove, korake za oporavak. Pet minuta dnevno.</li>
-<li><b>Mešaj zadatke iz laboratorije:</b> jedan dan VLAN, pa firewall politika, pa VPN, pa nazad na VLAN posle nekoliko dana.</li>
-<li><b>Posle svakog kvara napiši kratku refleksiju:</b> šta je bio simptom, šta je bio uzrok, kako bi ga sledeći put brže našao. Ovo je ujedno i dokumentacija za kasnije.</li>
-</ul>
-<h3>Za ove tekstove u čitaonici</h3>
-<p>Kad završiš ovaj tekst, pokušaj da bez gledanja nabrojiš tri tehnike iz njega. Sutra ponovo, pre novog teksta. Za nedelju dana opet. To je cela knjiga u jednoj navici.</p>
-<h2>Jedna rečenica za pamćenje</h2>
-<p><b>Ako ti učenje deluje lako, verovatno manje učiš nego što misliš. Ako se trudiš da se setiš, na pravom si putu.</b></p>
-<h2>Izvori</h2>
-<ul>
-<li>Harvard University Press, stranica knjige <i>Make It Stick</i>: https://www.hup.harvard.edu/books/9780674729018</li>
-<li>Roediger, H. L., i Karpicke, J. D. (2006). Test-Enhanced Learning. <i>Psychological Science</i>: https://doi.org/10.1111/j.1467-9280.2006.01693.x</li>
-<li>Dunlosky, J. i saradnici (2013). Improving Students' Learning With Effective Learning Techniques. <i>Psychological Science in the Public Interest</i>: https://doi.org/10.1177/1529100612453266</li>
-<li>Bjork Learning and Forgetting Lab, UCLA (poželjne teškoće): https://bjorklab.psych.ucla.edu/research/</li>
-<li>Pashler, H. i saradnici (2008). Learning Styles: Concepts and Evidence. <i>Psychological Science in the Public Interest</i>: https://doi.org/10.1111/j.1539-6053.2009.01038.x</li>
-</ul>]]></description>
-<content:encoded><![CDATA[<p>Peter C. Brown, Henry L. Roediger III i Mark A. McDaniel, <i>Make It Stick: The Science of Successful Learning</i> (2014). Čitanje: oko 8 minuta.</p>
-<h2>Ukratko</h2>
-<ul>
-<li><b>Prisećanje uči bolje od ponovnog čitanja.</b> Kad pokušaš da izvučeš nešto iz glave, učvršćuješ to sećanje. Kad samo ponovo čitaš, uglavnom stičeš osećaj da znaš.</li>
-<li><b>Učenje koje je malo teže obično traje duže.</b> Razmak između ponavljanja, mešanje tipova zadataka i trud da se setiš deluju sporije, ali daju trajnije znanje.</li>
-<li><b>Osećaj da znaš često vara.</b> Poznatost teksta nije isto što i znanje, pa ti treba provera, a ne utisak.</li>
-</ul>
-<p>Ovo je dobar nastavak priče o <i>Dubokom radu</i>: tamo je tema bila kako da ostaneš u zadatku, ovde <b>kako da ono što si učio i ostane s tobom</b>.</p>
-<h2>O knjizi</h2>
-<p>Dvojica autora, Roediger i McDaniel, su kognitivni psiholozi koji decenijama istražuju pamćenje i učenje. Treći, Brown, je pisac koji je to istraživanje pretočio u priče: o pilotima, lekarima, studentima, sportistima. Knjiga nije zbirka trikova, nego pokušaj da se objasni <b>šta istraživanja kažu o tome kako ljudi zaista uče</b>.</p>
-<p>Glavna poruka je neprijatna: mnoge navike koje ljudi smatraju dobrim učenjem, kao što su ponovno čitanje, podvlačenje i "bubanje" pred ispit, daju slabe dugoročne rezultate.</p>
-<h2>Šta knjiga tvrdi</h2>
-<h3>1. Prisećanje je samo po sebi učenje</h3>
-<p>Autori se oslanjaju na takozvani <b>efekat testiranja</b> (<i>testing effect</i>), na kome je Roediger radio sa saradnicima. Ideja: test nije samo merenje znanja. <b>Sam čin prisećanja menja pamćenje</b> i čini ga trajnijim.</p>
-<p>Zato knjiga preporučuje <b>vežbu prisećanja</b> (<i>retrieval practice</i>): zatvori knjigu i pokušaj da kažeš ili napišeš šta si upravo pročitao. Kratki kvizovi, kartice sa pitanjima, objašnjavanje drugome.</p>
-<h3>2. Razmak između ponavljanja</h3>
-<p><b>Raspoređeno ponavljanje</b> (<i>spaced practice</i>) znači da se istoj stvari vraćaš posle pauze, kad si je već malo zaboravio. Taj mali zaborav je deo procesa: napor da se ponovo setiš jača trag.</p>
-<p>Suprotnost je <b>zbijeno učenje</b> (<i>massed practice</i>), sve odjednom. Ono daje brz osećaj napretka, ali se brže i gubi.</p>
-<h3>3. Mešanje umesto blokova</h3>
-<p>Kad vežbaš jedan tip zadatka za drugim (deset istih, pa deset drugih), deluje kao da ide glatko. Knjiga opisuje <b>mešanje</b> (<i>interleaving</i>): različiti tipovi zadataka izmešani. Teže je, ali te tera da svaki put prepoznaš <b>koja vrsta problema je pred tobom</b> i koje rešenje joj pripada. To je veština koja ti treba u stvarnom životu, gde problemi ne dolaze poređani po poglavljima.</p>
-<p>Slično važi i za <b>raznovrsnu vežbu</b>: isti posao u različitim uslovima.</p>
-<h3>4. Poželjne teškoće</h3>
-<p>Pojam <b>poželjne teškoće</b> (<i>desirable difficulties</i>) potiče od psihologa Roberta Bjorka. Poenta: neke prepreke u učenju, one koje možeš da savladaš uz trud, <b>usporavaju napredak u trenutku, a poboljšavaju trajno pamćenje</b>. Prisećanje, razmak i mešanje su sve primeri toga.</p>
-<p>Važno: nije svaka teškoća korisna. Teškoća koju ne možeš da savladaš samo frustrira.</p>
-<h3>5. Iluzija znanja</h3>
-<p>Kad tekst čitaš drugi ili treći put, postaje ti poznat i lako se čita. Mozak tu lakoću tumači kao znanje. Autori to zovu <b>iluzijom znanja</b>. Lek je <b>kalibracija</b>: proveri sebe testom ili pitanjima, pa uporedi šta misliš da znaš sa onim što stvarno znaš.</p>
-<h3>6. Ostale tehnike iz knjige</h3>
-<ul>
-<li><b>Generisanje:</b> pokušaj da rešiš problem ili odgovoriš pre nego što ti neko pokaže rešenje. Čak i pogrešan pokušaj pripremi mozak za pravi odgovor.</li>
-<li><b>Elaboracija:</b> poveži novo sa onim što već znaš, objasni svojim rečima, nađi primer iz svog života.</li>
-<li><b>Refleksija:</b> posle posla ili učenja zapitaj se šta je prošlo dobro, šta nije, šta bi sledeći put uradio drugačije.</li>
-<li><b>Mentalni modeli i pravila:</b> traži opšte pravilo iza primera, a ne samo pojedinačne činjenice.</li>
-</ul>
-<h3>7. Stilovi učenja</h3>
-<p>Knjiga se kritički osvrće na popularnu ideju da je neko "vizuelni" ili "auditivni" tip i da mora tako da uči. Autori navode da <b>nema dobrih dokaza da prilagođavanje nastave takvom "stilu" poboljšava učenje</b>. Korisnije je da sadržaj predstaviš na način koji mu odgovara i da koristiš tehnike iznad.</p>
-<h2>Kako da ovo primeniš</h2>
-<p>Ovaj deo je moja primena, ne citat iz knjige.</p>
-<h3>Uz ADHD</h3>
-<ul>
-<li><b>Kratke runde, pa pitanje.</b> Pročitaj jedan odeljak (deset do petnaest minuta), zatvori ga i napiši tri rečenice o tome šta je bilo. To je vežba prisećanja i ujedno pauza koja vraća pažnju.</li>
-<li><b>Pitanja umesto podvlačenja.</b> Na margini ili u beleškama piši pitanja, ne žute linije. Sutra odgovaraš na pitanja bez gledanja.</li>
-<li><b>Razmak bez pamćenja rasporeda.</b> Ne moraš sam da pamtiš kad šta ponavljaš. Aplikacije za kartice sa raspoređenim ponavljanjem (na primer Anki) to rade umesto tebe.</li>
-<li><b>Mešanje protiv dosade.</b> Mešanje tema nije samo dobro za pamćenje, nego i razbija monotoniju koja ADHD mozak brzo gubi.</li>
-</ul>
-<h3>Za tehnički posao</h3>
-<p>Ako učiš FortiGate pravila, Starlink podešavanja ili nove Windows zakrpe:</p>
-<ul>
-<li><b>Pre nego što pogledaš dokumentaciju, pokušaj sam.</b> Kako bi ti napisao ovo pravilo? Pa uporedi sa zvaničnim rešenjem.</li>
-<li><b>Napravi kartice za stvari koje stalno guglaš:</b> komande, portove, korake za oporavak. Pet minuta dnevno.</li>
-<li><b>Mešaj zadatke iz laboratorije:</b> jedan dan VLAN, pa firewall politika, pa VPN, pa nazad na VLAN posle nekoliko dana.</li>
-<li><b>Posle svakog kvara napiši kratku refleksiju:</b> šta je bio simptom, šta je bio uzrok, kako bi ga sledeći put brže našao. Ovo je ujedno i dokumentacija za kasnije.</li>
-</ul>
-<h3>Za ove tekstove u čitaonici</h3>
-<p>Kad završiš ovaj tekst, pokušaj da bez gledanja nabrojiš tri tehnike iz njega. Sutra ponovo, pre novog teksta. Za nedelju dana opet. To je cela knjiga u jednoj navici.</p>
-<h2>Jedna rečenica za pamćenje</h2>
-<p><b>Ako ti učenje deluje lako, verovatno manje učiš nego što misliš. Ako se trudiš da se setiš, na pravom si putu.</b></p>
-<h2>Izvori</h2>
-<ul>
-<li>Harvard University Press, stranica knjige <i>Make It Stick</i>: https://www.hup.harvard.edu/books/9780674729018</li>
-<li>Roediger, H. L., i Karpicke, J. D. (2006). Test-Enhanced Learning. <i>Psychological Science</i>: https://doi.org/10.1111/j.1467-9280.2006.01693.x</li>
-<li>Dunlosky, J. i saradnici (2013). Improving Students' Learning With Effective Learning Techniques. <i>Psychological Science in the Public Interest</i>: https://doi.org/10.1177/1529100612453266</li>
-<li>Bjork Learning and Forgetting Lab, UCLA (poželjne teškoće): https://bjorklab.psych.ucla.edu/research/</li>
-<li>Pashler, H. i saradnici (2008). Learning Styles: Concepts and Evidence. <i>Psychological Science in the Public Interest</i>: https://doi.org/10.1111/j.1539-6053.2009.01038.x</li>
 </ul>]]></content:encoded>
 </item>
 </channel>
