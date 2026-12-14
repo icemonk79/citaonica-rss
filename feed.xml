@@ -5,7 +5,153 @@
 <link>https://icemonk79.github.io/citaonica-rss/</link>
 <description>Dnevni sažeci knjiga i kratka objašnjenja tema, pisani da se lakše čitaju</description>
 <language>sr</language>
-<lastBuildDate>Sun, 13 Dec 2026 06:25:24 +0100</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 06:23:05 +0100</lastBuildDate>
+<item>
+<title>Gas na Ethereumu: zašto transakcija košta i ko uzima taj novac</title>
+<link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-14</link>
+<guid isPermaLink="false">citaonica-2026-12-14</guid>
+<pubDate>Mon, 14 Dec 2026 06:23:05 +0100</pubDate>
+<description><![CDATA[<p>O čemu je: šta je „gas”, kako se računa naknada za transakciju, šta je promenio EIP-1559 i kako da ne platiš više nego što treba. Tema: osnove kriptovaluta. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>Gas meri rad, a ne novac.</b> Svaka operacija na Ethereumu ima cenu u jedinicama gasa; ti biraš koliko plaćaš po jedinici.</li>
+<li><b>Od 2021. naknada ima dva dela.</b> Osnovna naknada se spaljuje, a napojnica ide validatoru koji uključi transakciju u blok.</li>
+<li><b>Većina skupih grešaka je ljudska.</b> Previsok limit naknade u pogrešnom trenutku, zaglavljena transakcija ili potpis koji ne razumeš koštaju više od samog gasa.</li>
+</ul>
+<h2>Gas kao taksimetar</h2>
+<p>Zamisli Ethereum kao jedan veliki zajednički računar koji pokreće hiljade čvorova širom sveta. Svaki put kad tražiš da on nešto uradi - pošalje ETH, zameni token, pokrene pametni ugovor - neko mora da potroši procesor, memoriju i prostor za skladištenje.</p>
+<p><b>Gas je jedinica tog rada.</b> Ne pišeš „platiću 2 evra”, nego mreža kaže „ovo je toliko i toliko jedinica gasa”. Jednostavan prenos ETH sa jedne adrese na drugu troši <b>21.000 jedinica gasa</b>. Zamena tokena na decentralizovanoj berzi troši znatno više, jer pokreće mnogo više koda.</p>
+<p>Cena po jedinici izražava se u <b>gwei</b>. Jedan gwei je milijarditi deo jednog ETH (0,000000001 ETH). Dakle:</p>
+<ul>
+<li><b>Ukupna naknada = potrošeni gas x cena po jedinici gasa.</b></li>
+<li>Primer sa ethereum.org: 21.000 jedinica x 10 gwei = 210.000 gwei = 0,00021 ETH.</li>
+</ul>
+<p>Zašto ovako komplikovano? Zato što <b>gas štiti mrežu od beskonačnih petlji i spama.</b> Program koji bi se vrteo zauvek morao bi zauvek i da plaća, pa ga niko ne bi pokrenuo. Svaka transakcija ima i <b>gas limit</b> - gornju granicu koliko jedinica sme da potroši. Ako je potrošnja manja, razlika se ne naplaćuje.</p>
+<h2>Šta je promenio EIP-1559</h2>
+<p>Pre avgusta 2021. naknade su radile kao aukcija naslepo: svako je ponudio cenu, rudari su birali najbolje ponude, a ljudi su često preplaćivali iz straha da neće ući u blok.</p>
+<p><b>EIP-1559</b> (deo nadogradnje „London”, 2021) podelio je naknadu na dva dela:</p>
+<h3>1. Osnovna naknada (base fee)</h3>
+<ul>
+<li><b>Određuje je sam protokol</b>, ne korisnik.</li>
+<li>Svaki blok ima ciljanu veličinu, a to je pola maksimalnog limita gasa po bloku.</li>
+<li>Ako je prethodni blok bio puniji od cilja, osnovna naknada raste; ako je bio prazniji, pada. <b>Promena je najviše 12,5 odsto po bloku.</b></li>
+<li><b>Osnovna naknada se spaljuje</b> - taj ETH nestaje iz opticaja i ne dobija ga niko.</li>
+</ul>
+<h3>2. Napojnica (priority fee)</h3>
+<ul>
+<li><b>Ide validatoru</b> koji tvoju transakciju uključi u blok.</li>
+<li>Kad mreža nije zagušena, mala napojnica je dovoljna. Kad svi žure, veća napojnica te gura napred.</li>
+</ul>
+<h3>Max fee: tvoja zaštitna ograda</h3>
+<p>Novčanik obično postavlja i <b>maksimalnu naknadu po jedinici gasa (max fee)</b>. To je najviše što pristaješ da platiš. Ako je stvarna osnovna naknada plus napojnica manja od tog maksimuma, <b>razlika ti se vraća</b>. Zato je max fee kao limit na kartici, a ne račun.</p>
+<p>Rezultat: naknade su <b>predvidljivije</b>, novčanici mogu dobro da procene cenu, a manje se preplaćuje u panici. EIP-1559 nije učinio Ethereum jeftinim - u gužvi je i dalje skupo - ali je proces postao pošteniji i jasniji.</p>
+<h2>Zašto je ponekad skupo, a ponekad skoro besplatno</h2>
+<p>Prostor u bloku je ograničen. Kad mnogo ljudi istovremeno hoće da trguje (npr. nagli pad ili rast cene, popularno izdanje NFT-a), osnovna naknada raste blok za blokom dok se potražnja ne smiri.</p>
+<p>Glavni odgovor na gužvu su <b>mreže drugog sloja (Layer 2, rollupovi)</b> - npr. Arbitrum, Optimism, Base. One izvršavaju transakcije van glavnog lanca, a na Ethereum povremeno upisuju zbirne podatke. Hiljade transakcija dele trošak jednog upisa.</p>
+<p><b>EIP-4844</b> (nadogradnja „Dencun”, mart 2024) uveo je <b>„blobove”</b> - poseban, jeftiniji prostor za podatke koje rollupovi upisuju, sa sopstvenim tržištem naknada. Blobovi se čuvaju privremeno, a ne zauvek. Posle toga su naknade na mnogim L2 mrežama osetno pale.</p>
+<h2>Tri situacije koje zbunjuju početnike</h2>
+<h3>Transakcija nije uspela, a naknada je naplaćena</h3>
+<p><b>Neuspela transakcija i dalje troši gas.</b> Validatori su uradili posao (pokrenuli kod koji je pukao), pa se taj rad plaća. Najčešći uzroci: premali gas limit, promena cene tokom zamene ili ugovor koji odbija operaciju.</p>
+<h3>Transakcija „visi”</h3>
+<p>Ako si postavio prenisku naknadu, a osnovna naknada je u međuvremenu porasla, transakcija može da čeka. Svaka adresa ima redni broj transakcija (<b>nonce</b>), pa zaglavljena transakcija blokira i sve sledeće. Rešenje u većini novčanika: <b>„ubrzaj” ili „otkaži”</b>, što zapravo šalje novu transakciju sa istim nonce-om i višom naknadom.</p>
+<h3>Na berzi je drugačije</h3>
+<p>Kad šalješ ETH sa centralizovane berze, berza često naplaćuje <b>sopstvenu fiksnu naknadu za povlačenje</b>, koja ne mora da prati trenutni gas. Unutar same berze (kupovina, prodaja) gas se uopšte ne troši, jer se ništa ne upisuje na lanac.</p>
+<h2>Kako da ovo primeniš</h2>
+<ul>
+<li><b>Pre slanja pogledaj trenutnu osnovnu naknadu.</b> Većina novčanika je prikazuje; ako nije hitno, sačekaj mirniji period - vikendi i rani jutarnji sati (po američkom vremenu) često su jeftiniji, ali to nije pravilo.</li>
+<li><b>Ne diraj ručno gas limit ako ne znaš zašto.</b> Premali limit znači neuspelu transakciju i izgubljenu naknadu.</li>
+<li><b>Za male iznose razmisli o L2 mreži</b>, ali proveri da li je berza ili primalac podržava. Slanje na pogrešnu mrežu je česta i bolna greška.</li>
+<li><b>Hardverski novčanik ti prikazuje naknadu pre potpisa - pročitaj je.</b> Ako je naknada neobično visoka ili ekran pokazuje nešto što ne razumeš, ne potvrđuj.</li>
+<li><b>ADHD trik:</b> napravi sebi kratku čeklistu od tri reda i drži je uz novčanik: <i>mreža - adresa (prva i poslednja 4 znaka) - naknada</i>. Tek kad sve tri proveriš, potpisuješ. Isti princip koji koristiš za firewall promenu na brodu: proveri pa primeni.</li>
+</ul>
+<h2>Rečnik u pet redova</h2>
+<ul>
+<li><b>Gas</b> - jedinica računskog rada.</li>
+<li><b>Gwei</b> - milijarditi deo ETH, jedinica cene gasa.</li>
+<li><b>Base fee</b> - osnovna naknada, određuje je protokol, spaljuje se.</li>
+<li><b>Priority fee</b> - napojnica validatoru.</li>
+<li><b>Nonce</b> - redni broj transakcije sa tvoje adrese.</li>
+</ul>
+<p>Napomena: ovo je objašnjenje kako sistem radi, ne finansijski savet.</p>
+<h2>Izvori</h2>
+<ul>
+<li>ethereum.org - Gas and fees: https://ethereum.org/en/developers/docs/gas/</li>
+<li>EIP-1559 (specifikacija): https://eips.ethereum.org/EIPS/eip-1559</li>
+<li>EIP-4844, proto-danksharding (specifikacija): https://eips.ethereum.org/EIPS/eip-4844</li>
+<li>ethereum.org - Danksharding: https://ethereum.org/en/roadmap/danksharding/</li>
+<li>ethereum.org - istorija nadogradnji (London, Dencun): https://ethereum.org/en/history/</li>
+</ul>]]></description>
+<content:encoded><![CDATA[<p>O čemu je: šta je „gas”, kako se računa naknada za transakciju, šta je promenio EIP-1559 i kako da ne platiš više nego što treba. Tema: osnove kriptovaluta. Vreme čitanja: oko 7 minuta.</p>
+<h2>Ukratko</h2>
+<ul>
+<li><b>Gas meri rad, a ne novac.</b> Svaka operacija na Ethereumu ima cenu u jedinicama gasa; ti biraš koliko plaćaš po jedinici.</li>
+<li><b>Od 2021. naknada ima dva dela.</b> Osnovna naknada se spaljuje, a napojnica ide validatoru koji uključi transakciju u blok.</li>
+<li><b>Većina skupih grešaka je ljudska.</b> Previsok limit naknade u pogrešnom trenutku, zaglavljena transakcija ili potpis koji ne razumeš koštaju više od samog gasa.</li>
+</ul>
+<h2>Gas kao taksimetar</h2>
+<p>Zamisli Ethereum kao jedan veliki zajednički računar koji pokreće hiljade čvorova širom sveta. Svaki put kad tražiš da on nešto uradi - pošalje ETH, zameni token, pokrene pametni ugovor - neko mora da potroši procesor, memoriju i prostor za skladištenje.</p>
+<p><b>Gas je jedinica tog rada.</b> Ne pišeš „platiću 2 evra”, nego mreža kaže „ovo je toliko i toliko jedinica gasa”. Jednostavan prenos ETH sa jedne adrese na drugu troši <b>21.000 jedinica gasa</b>. Zamena tokena na decentralizovanoj berzi troši znatno više, jer pokreće mnogo više koda.</p>
+<p>Cena po jedinici izražava se u <b>gwei</b>. Jedan gwei je milijarditi deo jednog ETH (0,000000001 ETH). Dakle:</p>
+<ul>
+<li><b>Ukupna naknada = potrošeni gas x cena po jedinici gasa.</b></li>
+<li>Primer sa ethereum.org: 21.000 jedinica x 10 gwei = 210.000 gwei = 0,00021 ETH.</li>
+</ul>
+<p>Zašto ovako komplikovano? Zato što <b>gas štiti mrežu od beskonačnih petlji i spama.</b> Program koji bi se vrteo zauvek morao bi zauvek i da plaća, pa ga niko ne bi pokrenuo. Svaka transakcija ima i <b>gas limit</b> - gornju granicu koliko jedinica sme da potroši. Ako je potrošnja manja, razlika se ne naplaćuje.</p>
+<h2>Šta je promenio EIP-1559</h2>
+<p>Pre avgusta 2021. naknade su radile kao aukcija naslepo: svako je ponudio cenu, rudari su birali najbolje ponude, a ljudi su često preplaćivali iz straha da neće ući u blok.</p>
+<p><b>EIP-1559</b> (deo nadogradnje „London”, 2021) podelio je naknadu na dva dela:</p>
+<h3>1. Osnovna naknada (base fee)</h3>
+<ul>
+<li><b>Određuje je sam protokol</b>, ne korisnik.</li>
+<li>Svaki blok ima ciljanu veličinu, a to je pola maksimalnog limita gasa po bloku.</li>
+<li>Ako je prethodni blok bio puniji od cilja, osnovna naknada raste; ako je bio prazniji, pada. <b>Promena je najviše 12,5 odsto po bloku.</b></li>
+<li><b>Osnovna naknada se spaljuje</b> - taj ETH nestaje iz opticaja i ne dobija ga niko.</li>
+</ul>
+<h3>2. Napojnica (priority fee)</h3>
+<ul>
+<li><b>Ide validatoru</b> koji tvoju transakciju uključi u blok.</li>
+<li>Kad mreža nije zagušena, mala napojnica je dovoljna. Kad svi žure, veća napojnica te gura napred.</li>
+</ul>
+<h3>Max fee: tvoja zaštitna ograda</h3>
+<p>Novčanik obično postavlja i <b>maksimalnu naknadu po jedinici gasa (max fee)</b>. To je najviše što pristaješ da platiš. Ako je stvarna osnovna naknada plus napojnica manja od tog maksimuma, <b>razlika ti se vraća</b>. Zato je max fee kao limit na kartici, a ne račun.</p>
+<p>Rezultat: naknade su <b>predvidljivije</b>, novčanici mogu dobro da procene cenu, a manje se preplaćuje u panici. EIP-1559 nije učinio Ethereum jeftinim - u gužvi je i dalje skupo - ali je proces postao pošteniji i jasniji.</p>
+<h2>Zašto je ponekad skupo, a ponekad skoro besplatno</h2>
+<p>Prostor u bloku je ograničen. Kad mnogo ljudi istovremeno hoće da trguje (npr. nagli pad ili rast cene, popularno izdanje NFT-a), osnovna naknada raste blok za blokom dok se potražnja ne smiri.</p>
+<p>Glavni odgovor na gužvu su <b>mreže drugog sloja (Layer 2, rollupovi)</b> - npr. Arbitrum, Optimism, Base. One izvršavaju transakcije van glavnog lanca, a na Ethereum povremeno upisuju zbirne podatke. Hiljade transakcija dele trošak jednog upisa.</p>
+<p><b>EIP-4844</b> (nadogradnja „Dencun”, mart 2024) uveo je <b>„blobove”</b> - poseban, jeftiniji prostor za podatke koje rollupovi upisuju, sa sopstvenim tržištem naknada. Blobovi se čuvaju privremeno, a ne zauvek. Posle toga su naknade na mnogim L2 mrežama osetno pale.</p>
+<h2>Tri situacije koje zbunjuju početnike</h2>
+<h3>Transakcija nije uspela, a naknada je naplaćena</h3>
+<p><b>Neuspela transakcija i dalje troši gas.</b> Validatori su uradili posao (pokrenuli kod koji je pukao), pa se taj rad plaća. Najčešći uzroci: premali gas limit, promena cene tokom zamene ili ugovor koji odbija operaciju.</p>
+<h3>Transakcija „visi”</h3>
+<p>Ako si postavio prenisku naknadu, a osnovna naknada je u međuvremenu porasla, transakcija može da čeka. Svaka adresa ima redni broj transakcija (<b>nonce</b>), pa zaglavljena transakcija blokira i sve sledeće. Rešenje u većini novčanika: <b>„ubrzaj” ili „otkaži”</b>, što zapravo šalje novu transakciju sa istim nonce-om i višom naknadom.</p>
+<h3>Na berzi je drugačije</h3>
+<p>Kad šalješ ETH sa centralizovane berze, berza često naplaćuje <b>sopstvenu fiksnu naknadu za povlačenje</b>, koja ne mora da prati trenutni gas. Unutar same berze (kupovina, prodaja) gas se uopšte ne troši, jer se ništa ne upisuje na lanac.</p>
+<h2>Kako da ovo primeniš</h2>
+<ul>
+<li><b>Pre slanja pogledaj trenutnu osnovnu naknadu.</b> Većina novčanika je prikazuje; ako nije hitno, sačekaj mirniji period - vikendi i rani jutarnji sati (po američkom vremenu) često su jeftiniji, ali to nije pravilo.</li>
+<li><b>Ne diraj ručno gas limit ako ne znaš zašto.</b> Premali limit znači neuspelu transakciju i izgubljenu naknadu.</li>
+<li><b>Za male iznose razmisli o L2 mreži</b>, ali proveri da li je berza ili primalac podržava. Slanje na pogrešnu mrežu je česta i bolna greška.</li>
+<li><b>Hardverski novčanik ti prikazuje naknadu pre potpisa - pročitaj je.</b> Ako je naknada neobično visoka ili ekran pokazuje nešto što ne razumeš, ne potvrđuj.</li>
+<li><b>ADHD trik:</b> napravi sebi kratku čeklistu od tri reda i drži je uz novčanik: <i>mreža - adresa (prva i poslednja 4 znaka) - naknada</i>. Tek kad sve tri proveriš, potpisuješ. Isti princip koji koristiš za firewall promenu na brodu: proveri pa primeni.</li>
+</ul>
+<h2>Rečnik u pet redova</h2>
+<ul>
+<li><b>Gas</b> - jedinica računskog rada.</li>
+<li><b>Gwei</b> - milijarditi deo ETH, jedinica cene gasa.</li>
+<li><b>Base fee</b> - osnovna naknada, određuje je protokol, spaljuje se.</li>
+<li><b>Priority fee</b> - napojnica validatoru.</li>
+<li><b>Nonce</b> - redni broj transakcije sa tvoje adrese.</li>
+</ul>
+<p>Napomena: ovo je objašnjenje kako sistem radi, ne finansijski savet.</p>
+<h2>Izvori</h2>
+<ul>
+<li>ethereum.org - Gas and fees: https://ethereum.org/en/developers/docs/gas/</li>
+<li>EIP-1559 (specifikacija): https://eips.ethereum.org/EIPS/eip-1559</li>
+<li>EIP-4844, proto-danksharding (specifikacija): https://eips.ethereum.org/EIPS/eip-4844</li>
+<li>ethereum.org - Danksharding: https://ethereum.org/en/roadmap/danksharding/</li>
+<li>ethereum.org - istorija nadogradnji (London, Dencun): https://ethereum.org/en/history/</li>
+</ul>]]></content:encoded>
+</item>
 <item>
 <title>Misliti, brzo i sporo: dva sistema u tvojoj glavi</title>
 <link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-12-13</link>
@@ -2176,222 +2322,6 @@
 <li>Pronovost, P. i saradnici (2006). An Intervention to Decrease Catheter-Related Bloodstream Infections in the ICU. <i>New England Journal of Medicine</i>: https://doi.org/10.1056/NEJMoa061115</li>
 <li>Svetska zdravstvena organizacija, hirurška čeklista za bezbednost: https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery</li>
 <li>Gawande, A. (2007). The Checklist. <i>The New Yorker</i>: https://www.newyorker.com/magazine/2007/12/10/the-checklist</li>
-</ul>]]></content:encoded>
-</item>
-<item>
-<title>Mali krvni sudovi mozga: zašto je ono što čuva srce dobro i za glavu</title>
-<link>https://icemonk79.github.io/citaonica-rss/#citaonica-2026-11-27</link>
-<guid isPermaLink="false">citaonica-2026-11-27</guid>
-<pubDate>Fri, 27 Nov 2026 06:22:18 +0100</pubDate>
-<description><![CDATA[<p>Tema iz oblasti mozga i zdravlja krvnih sudova. Opšti pregled, nije lični medicinski savet. Vreme čitanja: oko 7 minuta.</p>
-<h2>Ukratko</h2>
-<ul>
-<li><b>Mozak zavisi od sitnih krvnih sudova.</b> Duboki delovi mozga hrane se tankim arterijama koje lako stradaju od dugogodišnjeg visokog pritiska, šećera i holesterola.</li>
-<li><b>Najjači poznati faktor na koji možeš da utičeš je krvni pritisak.</b> Kod bolesti malih krvnih sudova mozga pritisak je, posle godina, glavni faktor rizika.</li>
-<li><b>Ista lista važi za srce i za mozak.</b> Ishrana, kretanje, bez nikotina, san, težina, masnoće, šećer i pritisak: to je jedan paket, ne dva odvojena.</li>
-</ul>
-<h2>Kako mozak dobija krv</h2>
-<p>Velike arterije dovode krv do mozga. Od njih se granaju <b>tanke "prodiruće" arterije</b> koje ulaze duboko u mozak: u belu masu, bazalne ganglije, talamus i moždano stablo.</p>
-<p>Ti delovi su kao <b>krajevi dugog kabla</b>. Dobijaju krv preko malog broja tankih sudova, bez mnogo rezervnih puteva. Kad se ti sudovi zadebljaju i suze, deo tkiva koji hrane dobija manje krvi.</p>
-<h2>Šta je bolest malih krvnih sudova</h2>
-<p>Lekari je zovu <b>cerebral small vessel disease</b> (skraćeno CSVD ili SVD). To nije jedna bolest, nego <b>grupa promena na sitnim krvnim sudovima mozga</b>.</p>
-<p>Na snimanju se mogu videti, na primer:</p>
-<ul>
-<li><b>promene bele mase</b> (svetlije zone na MR snimku),</li>
-<li><b>mali, duboki (lakunarni) infarkti</b>,</li>
-<li><b>mikrokrvarenja</b>.</li>
-</ul>
-<p>Posledice mogu biti različite: od toga da se ništa ne primeti, preko usporenijeg razmišljanja i slabije pažnje, do moždanog udara ili vaskularne demencije. Zato se o ovim promenama razgovara sa lekarom koji vidi ceo nalaz, a ne tumači sam.</p>
-<h2>Zašto pritisak igra glavnu ulogu</h2>
-<p>Pregledni radovi se slažu: <b>najjači faktori rizika su starost i visok krvni pritisak</b>. Doprinose i dijabetes, pušenje i povišene masnoće u krvi.</p>
-<p><b>Šta pritisak radi sitnim sudovima:</b></p>
-<ul>
-<li>Godinama udara u zidove tankih arterija.</li>
-<li>Zid se zadebljava i postaje krući (stručno: arterioloskleroza).</li>
-<li>Otvor kroz koji teče krv se sužava.</li>
-<li>Tkivo na kraju tog suda dobija manje kiseonika.</li>
-</ul>
-<p>Najpoznatija studija na ovu temu je <b>SPRINT MIND</b> (JAMA, 2019). Upoređivala je strožu kontrolu pritiska (ciljni gornji pritisak ispod 120) i standardnu (ispod 140) kod odraslih sa visokim pritiskom.</p>
-<ul>
-<li><b>Blagi kognitivni poremećaj</b> bio je ređi u grupi sa strožom kontrolom: 14,6 naspram 18,3 slučaja na 1000 osoba-godina.</li>
-<li><b>Razlika u verovatnoj demenciji nije bila statistički značajna.</b></li>
-</ul>
-<p>Poruka: kontrola pritiska je važna i za mozak, ali <b>ciljnu vrednost određuje lekar</b>, prema tvom stanju i lekovima.</p>
-<h2>Ista lista za srce i za mozak</h2>
-<p>Američko udruženje za srce (AHA) je 2022. objavilo listu <b>Life's Essential 8</b>. Dodali su san kao osmu stavku i istakli da je to lista i za srce i za mozak.</p>
-<p><b>Osam stavki:</b></p>
-<ol>
-<li><b>Ishrana</b> - više povrća, voća, integralnih žitarica, mahunarki, ribe; manje prerađenog i slanog.</li>
-<li><b>Fizička aktivnost</b> - redovno kretanje tokom nedelje.</li>
-<li><b>Bez nikotina</b> - cigarete, vejp i duvan.</li>
-<li><b>San</b> - za odrasle 7 do 9 sati.</li>
-<li><b>Telesna težina</b> - BMI kao gruba mera.</li>
-<li><b>Masnoće u krvi</b> - pre svega "loš" holesterol (LDL i ne-HDL).</li>
-<li><b>Šećer u krvi</b>.</li>
-<li><b>Krvni pritisak</b>.</li>
-</ol>
-<p>Prve četiri su navike. Druge četiri su brojevi koje meriš.</p>
-<h2>Šta kaže Lancet komisija o demenciji</h2>
-<p>Lancet komisija je 2024. objavila izveštaj o sprečavanju demencije. Navela je <b>14 faktora rizika na koje se može uticati</b> i procenila da bi se njihovim rešavanjem moglo sprečiti ili odložiti <b>blizu polovine slučajeva demencije</b> u svetu.</p>
-<p>Lista je dobar podsetnik koliko je toga povezano:</p>
-<ul>
-<li><b>vaskularni:</b> visok pritisak, visok LDL holesterol, dijabetes, gojaznost, pušenje, fizička neaktivnost, previše alkohola;</li>
-<li><b>čula:</b> oštećen sluh, nekorigovan vid;</li>
-<li><b>mozak i život:</b> niže obrazovanje, depresija, povrede glave, društvena izolacija;</li>
-<li><b>okolina:</b> zagađen vazduh.</li>
-</ul>
-<p>Važno: to su <b>procene na nivou populacije</b>, ne garancija za pojedinca. Ali smer je jasan.</p>
-<h2>Kako ovo da primeniš (bez komplikovanja)</h2>
-<p>Ovo je deo za praktičnu stranu. Za ADHD mozak pomaže da sve bude <b>malo, vidljivo i vezano za postojeću naviku</b>.</p>
-<p><b>1. Znaj svoje brojeve.</b></p>
-<ul>
-<li>Kućni aparat za pritisak sa manžetnom za nadlakticu.</li>
-<li>Meri u istim uslovima: posle 5 minuta sedenja, ruka na stolu, bez kafe neposredno pre.</li>
-<li>Zapiši vrednosti i pokaži ih lekaru. Jedno merenje ne govori mnogo, niz merenja govori.</li>
-</ul>
-<p><b>2. Kretanje kao podrazumevano, ne kao projekat.</b></p>
-<ul>
-<li>Šetnja posle obroka.</li>
-<li>Stepenice umesto lifta.</li>
-<li>Kratki blokovi su bolji od plana koji nikad ne počne.</li>
-</ul>
-<p><b>3. So i prerađena hrana.</b></p>
-<ul>
-<li>Najviše soli ne dolazi iz soljenke, nego iz hleba, suhomesnatog, gotovih jela i grickalica.</li>
-<li>Jedna zamena nedeljno je dovoljno za početak.</li>
-</ul>
-<p><b>4. San kao zaštita, ne kao luksuz.</b></p>
-<ul>
-<li>Isto vreme ustajanja svakog dana.</li>
-<li>Ekran van kreveta, bar poslednjih pola sata.</li>
-</ul>
-<p><b>5. Sluh, vid, ljudi.</b></p>
-<ul>
-<li>Proveri sluh i vid ako primećuješ promene.</li>
-<li>Društveni kontakt je na listi rizika s razlogom; redovan poziv ili kafa sa nekim se računa.</li>
-</ul>
-<p><b>6. Lekovi i terapija samo preko lekara.</b></p>
-<ul>
-<li>Ako ti je nešto prepisano, ne menjaj dozu i ne prekidaj sam.</li>
-<li>Pitaj lekara koji su tvoji ciljni brojevi za pritisak, LDL i šećer.</li>
-</ul>
-<h2>Za kraj</h2>
-<p>Mozak nije odvojen od ostatka tela. <b>Isti sitni krvni sudovi koji stradaju od visokog pritiska i šećera hrane delove mozga zadužene za pažnju i brzinu misli.</b> Dobra vest je da je lista onoga što pomaže kratka, poznata i ista za srce i za glavu.</p>
-<p><i>Ovo je opšti edukativni tekst, ne lični medicinski savet. Za tvoje nalaze i terapiju odluku donosi lekar.</i></p>
-<h2>Izvori</h2>
-<ul>
-<li><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24">Lancet Commission 2024 - Dementia prevention, intervention, and care</a>01296-0/fulltext)</li>
-<li><a href="https://www.ucl.ac.uk/news/2024/jul/nearly-half-dementia-cases-could-be-prevented-or-delayed-tackling-14-risk-factors">UCL News - Nearly half of dementia cases could be prevented or delayed by tackling 14 risk factors (2024)</a></li>
-<li><a href="https://jamanetwork.com/journals/jama/fullarticle/2723256">SPRINT MIND - Effect of Intensive vs Standard Blood Pressure Control on Probable Dementia, JAMA 2019</a></li>
-<li><a href="https://www.heart.org/en/healthy-living/healthy-lifestyle/lifes-essential-8">American Heart Association - Life's Essential 8</a></li>
-<li><a href="https://newsroom.heart.org/news/american-heart-association-adds-sleep-to-cardiovascular-health-checklist">AHA Newsroom - AHA adds sleep to cardiovascular health checklist (2022)</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10945899/">Small-vessel disease in the brain (pregledni rad, PMC)</a></li>
-<li><a href="https://www.ahajournals.org/doi/full/10.1161/HYPERTENSIONAHA.123.19943">Cerebral Small Vessel Disease, Hypertension, and Vascular Contributions to Cognitive Impairment and Dementia - Hypertension (AHA)</a></li>
-</ul>]]></description>
-<content:encoded><![CDATA[<p>Tema iz oblasti mozga i zdravlja krvnih sudova. Opšti pregled, nije lični medicinski savet. Vreme čitanja: oko 7 minuta.</p>
-<h2>Ukratko</h2>
-<ul>
-<li><b>Mozak zavisi od sitnih krvnih sudova.</b> Duboki delovi mozga hrane se tankim arterijama koje lako stradaju od dugogodišnjeg visokog pritiska, šećera i holesterola.</li>
-<li><b>Najjači poznati faktor na koji možeš da utičeš je krvni pritisak.</b> Kod bolesti malih krvnih sudova mozga pritisak je, posle godina, glavni faktor rizika.</li>
-<li><b>Ista lista važi za srce i za mozak.</b> Ishrana, kretanje, bez nikotina, san, težina, masnoće, šećer i pritisak: to je jedan paket, ne dva odvojena.</li>
-</ul>
-<h2>Kako mozak dobija krv</h2>
-<p>Velike arterije dovode krv do mozga. Od njih se granaju <b>tanke "prodiruće" arterije</b> koje ulaze duboko u mozak: u belu masu, bazalne ganglije, talamus i moždano stablo.</p>
-<p>Ti delovi su kao <b>krajevi dugog kabla</b>. Dobijaju krv preko malog broja tankih sudova, bez mnogo rezervnih puteva. Kad se ti sudovi zadebljaju i suze, deo tkiva koji hrane dobija manje krvi.</p>
-<h2>Šta je bolest malih krvnih sudova</h2>
-<p>Lekari je zovu <b>cerebral small vessel disease</b> (skraćeno CSVD ili SVD). To nije jedna bolest, nego <b>grupa promena na sitnim krvnim sudovima mozga</b>.</p>
-<p>Na snimanju se mogu videti, na primer:</p>
-<ul>
-<li><b>promene bele mase</b> (svetlije zone na MR snimku),</li>
-<li><b>mali, duboki (lakunarni) infarkti</b>,</li>
-<li><b>mikrokrvarenja</b>.</li>
-</ul>
-<p>Posledice mogu biti različite: od toga da se ništa ne primeti, preko usporenijeg razmišljanja i slabije pažnje, do moždanog udara ili vaskularne demencije. Zato se o ovim promenama razgovara sa lekarom koji vidi ceo nalaz, a ne tumači sam.</p>
-<h2>Zašto pritisak igra glavnu ulogu</h2>
-<p>Pregledni radovi se slažu: <b>najjači faktori rizika su starost i visok krvni pritisak</b>. Doprinose i dijabetes, pušenje i povišene masnoće u krvi.</p>
-<p><b>Šta pritisak radi sitnim sudovima:</b></p>
-<ul>
-<li>Godinama udara u zidove tankih arterija.</li>
-<li>Zid se zadebljava i postaje krući (stručno: arterioloskleroza).</li>
-<li>Otvor kroz koji teče krv se sužava.</li>
-<li>Tkivo na kraju tog suda dobija manje kiseonika.</li>
-</ul>
-<p>Najpoznatija studija na ovu temu je <b>SPRINT MIND</b> (JAMA, 2019). Upoređivala je strožu kontrolu pritiska (ciljni gornji pritisak ispod 120) i standardnu (ispod 140) kod odraslih sa visokim pritiskom.</p>
-<ul>
-<li><b>Blagi kognitivni poremećaj</b> bio je ređi u grupi sa strožom kontrolom: 14,6 naspram 18,3 slučaja na 1000 osoba-godina.</li>
-<li><b>Razlika u verovatnoj demenciji nije bila statistički značajna.</b></li>
-</ul>
-<p>Poruka: kontrola pritiska je važna i za mozak, ali <b>ciljnu vrednost određuje lekar</b>, prema tvom stanju i lekovima.</p>
-<h2>Ista lista za srce i za mozak</h2>
-<p>Američko udruženje za srce (AHA) je 2022. objavilo listu <b>Life's Essential 8</b>. Dodali su san kao osmu stavku i istakli da je to lista i za srce i za mozak.</p>
-<p><b>Osam stavki:</b></p>
-<ol>
-<li><b>Ishrana</b> - više povrća, voća, integralnih žitarica, mahunarki, ribe; manje prerađenog i slanog.</li>
-<li><b>Fizička aktivnost</b> - redovno kretanje tokom nedelje.</li>
-<li><b>Bez nikotina</b> - cigarete, vejp i duvan.</li>
-<li><b>San</b> - za odrasle 7 do 9 sati.</li>
-<li><b>Telesna težina</b> - BMI kao gruba mera.</li>
-<li><b>Masnoće u krvi</b> - pre svega "loš" holesterol (LDL i ne-HDL).</li>
-<li><b>Šećer u krvi</b>.</li>
-<li><b>Krvni pritisak</b>.</li>
-</ol>
-<p>Prve četiri su navike. Druge četiri su brojevi koje meriš.</p>
-<h2>Šta kaže Lancet komisija o demenciji</h2>
-<p>Lancet komisija je 2024. objavila izveštaj o sprečavanju demencije. Navela je <b>14 faktora rizika na koje se može uticati</b> i procenila da bi se njihovim rešavanjem moglo sprečiti ili odložiti <b>blizu polovine slučajeva demencije</b> u svetu.</p>
-<p>Lista je dobar podsetnik koliko je toga povezano:</p>
-<ul>
-<li><b>vaskularni:</b> visok pritisak, visok LDL holesterol, dijabetes, gojaznost, pušenje, fizička neaktivnost, previše alkohola;</li>
-<li><b>čula:</b> oštećen sluh, nekorigovan vid;</li>
-<li><b>mozak i život:</b> niže obrazovanje, depresija, povrede glave, društvena izolacija;</li>
-<li><b>okolina:</b> zagađen vazduh.</li>
-</ul>
-<p>Važno: to su <b>procene na nivou populacije</b>, ne garancija za pojedinca. Ali smer je jasan.</p>
-<h2>Kako ovo da primeniš (bez komplikovanja)</h2>
-<p>Ovo je deo za praktičnu stranu. Za ADHD mozak pomaže da sve bude <b>malo, vidljivo i vezano za postojeću naviku</b>.</p>
-<p><b>1. Znaj svoje brojeve.</b></p>
-<ul>
-<li>Kućni aparat za pritisak sa manžetnom za nadlakticu.</li>
-<li>Meri u istim uslovima: posle 5 minuta sedenja, ruka na stolu, bez kafe neposredno pre.</li>
-<li>Zapiši vrednosti i pokaži ih lekaru. Jedno merenje ne govori mnogo, niz merenja govori.</li>
-</ul>
-<p><b>2. Kretanje kao podrazumevano, ne kao projekat.</b></p>
-<ul>
-<li>Šetnja posle obroka.</li>
-<li>Stepenice umesto lifta.</li>
-<li>Kratki blokovi su bolji od plana koji nikad ne počne.</li>
-</ul>
-<p><b>3. So i prerađena hrana.</b></p>
-<ul>
-<li>Najviše soli ne dolazi iz soljenke, nego iz hleba, suhomesnatog, gotovih jela i grickalica.</li>
-<li>Jedna zamena nedeljno je dovoljno za početak.</li>
-</ul>
-<p><b>4. San kao zaštita, ne kao luksuz.</b></p>
-<ul>
-<li>Isto vreme ustajanja svakog dana.</li>
-<li>Ekran van kreveta, bar poslednjih pola sata.</li>
-</ul>
-<p><b>5. Sluh, vid, ljudi.</b></p>
-<ul>
-<li>Proveri sluh i vid ako primećuješ promene.</li>
-<li>Društveni kontakt je na listi rizika s razlogom; redovan poziv ili kafa sa nekim se računa.</li>
-</ul>
-<p><b>6. Lekovi i terapija samo preko lekara.</b></p>
-<ul>
-<li>Ako ti je nešto prepisano, ne menjaj dozu i ne prekidaj sam.</li>
-<li>Pitaj lekara koji su tvoji ciljni brojevi za pritisak, LDL i šećer.</li>
-</ul>
-<h2>Za kraj</h2>
-<p>Mozak nije odvojen od ostatka tela. <b>Isti sitni krvni sudovi koji stradaju od visokog pritiska i šećera hrane delove mozga zadužene za pažnju i brzinu misli.</b> Dobra vest je da je lista onoga što pomaže kratka, poznata i ista za srce i za glavu.</p>
-<p><i>Ovo je opšti edukativni tekst, ne lični medicinski savet. Za tvoje nalaze i terapiju odluku donosi lekar.</i></p>
-<h2>Izvori</h2>
-<ul>
-<li><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24">Lancet Commission 2024 - Dementia prevention, intervention, and care</a>01296-0/fulltext)</li>
-<li><a href="https://www.ucl.ac.uk/news/2024/jul/nearly-half-dementia-cases-could-be-prevented-or-delayed-tackling-14-risk-factors">UCL News - Nearly half of dementia cases could be prevented or delayed by tackling 14 risk factors (2024)</a></li>
-<li><a href="https://jamanetwork.com/journals/jama/fullarticle/2723256">SPRINT MIND - Effect of Intensive vs Standard Blood Pressure Control on Probable Dementia, JAMA 2019</a></li>
-<li><a href="https://www.heart.org/en/healthy-living/healthy-lifestyle/lifes-essential-8">American Heart Association - Life's Essential 8</a></li>
-<li><a href="https://newsroom.heart.org/news/american-heart-association-adds-sleep-to-cardiovascular-health-checklist">AHA Newsroom - AHA adds sleep to cardiovascular health checklist (2022)</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10945899/">Small-vessel disease in the brain (pregledni rad, PMC)</a></li>
-<li><a href="https://www.ahajournals.org/doi/full/10.1161/HYPERTENSIONAHA.123.19943">Cerebral Small Vessel Disease, Hypertension, and Vascular Contributions to Cognitive Impairment and Dementia - Hypertension (AHA)</a></li>
 </ul>]]></content:encoded>
 </item>
 </channel>
